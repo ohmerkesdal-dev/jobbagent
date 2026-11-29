@@ -36,6 +36,21 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     return pathname === item.href || item.aliases.includes(pathname);
   }
 
+  if (pathname.startsWith("/bedrift") || pathname.startsWith("/inn/")) {
+    return (
+      <>
+        <header className="border-b border-zinc-100 bg-white">
+          <nav className="mx-auto flex items-center px-5 py-3.5 sm:px-8">
+            <span className="text-[15px] font-bold text-black" style={{ letterSpacing: "-0.02em" }}>
+              Jobbagent <span className="font-medium text-zinc-400">for bedrifter</span>
+            </span>
+          </nav>
+        </header>
+        {children}
+      </>
+    );
+  }
+
   return (
     <>
       <header className="sticky top-0 z-40 border-b border-zinc-100 bg-white/95 backdrop-blur-sm">
