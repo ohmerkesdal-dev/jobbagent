@@ -122,3 +122,53 @@ test("leser årsregnskap defensivt og velger selskapsregnskapet", () => {
   assert.equal(n.sumEgenkapital, 8000000);
   assert.equal(n.periode.til, "2024-12-31");
 });
+
+// Anonymisert utdrag av ekte svar fra Regnskapsregisteret (live-test nov. 2026): tre år for både
+// KONSERN og SELSKAP i én liste, eldste først, og driftsresultat nøstet som { driftsresultat: { driftsresultat } }.
+function ekteRegnskap(type, aar, inntekter, drift, resultat) {
+  return {
+    id: 1000 + aar,
+    journalnr: `${aar + 1}000001`,
+    regnskapstype: type,
+    virksomhet: { organisasjonsnummer: "999999999", organisasjonsform: "AS", morselskap: type === "KONSERN" },
+    regnskapsperiode: { fraDato: `${aar}-01-01`, tilDato: `${aar}-12-31` },
+    valuta: "NOK",
+    avviklingsregnskap: false,
+    oppstillingsplan: "store",
+    egenkapitalGjeld: {
+      sumEgenkapitalGjeld: 1400,
+      egenkapital: { sumEgenkapital: 480, opptjentEgenkapital: {}, innskuttEgenkapital: { sumInnskuttEgenkaptial: 480 } },
+      gjeldOversikt: { sumGjeld: 920, kortsiktigGjeld: { sumKortsiktigGjeld: 360 }, langsiktigGjeld: { sumLangsiktigGjeld: 560 } },
+    },
+    eiendeler: { sumEiendeler: 1400, omloepsmidler: { sumOmloepsmidler: 620 }, anleggsmidler: { sumAnleggsmidler: 780 } },
+    resultatregnskapResultat: {
+      ordinaertResultatFoerSkattekostnad: resultat + 10,
+      aarsresultat: resultat,
+      finansresultat: { nettoFinans: 21, finansinntekt: { sumFinansinntekter: 37 }, finanskostnad: { sumFinanskostnad: 16 } },
+      driftsresultat: { driftsresultat: drift, driftsinntekter: { salgsinntekter: inntekter - 5, sumDriftsinntekter: inntekter }, driftskostnad: { sumDriftskostnad: inntekter - drift } },
+    },
+  };
+}
+
+test("velger nyeste selskapsregnskap fra ekte flerårsstruktur, og kan velge forrige år", () => {
+  const svar = [
+    ekteRegnskap("KONSERN", 2023, 1071, 357, 119),
+    ekteRegnskap("KONSERN", 2024, 1037, 309, 88),
+    ekteRegnskap("KONSERN", 2025, 1064, 253, 70),
+    ekteRegnskap("SELSKAP", 2023, 724, 106, 116),
+    ekteRegnskap("SELSKAP", 2024, 725, 103, 90),
+    ekteRegnskap("SELSKAP", 2025, 679, 55, 40),
+  ];
+  const naa = parseArsregnskap(svar);
+  assert.deepEqual(naa.periode, { fra: "2025-01-01", til: "2025-12-31" });
+  assert.equal(naa.driftsinntekter, 679);
+  assert.equal(naa.driftsresultat, 55);
+  assert.equal(naa.aarsresultat, 40);
+  assert.equal(naa.sumEiendeler, 1400);
+  assert.equal(naa.sumEgenkapital, 480);
+  assert.equal(naa.sumGjeld, 920);
+  const ifjor = parseArsregnskap(svar, 2024);
+  assert.equal(ifjor.periode.til, "2024-12-31");
+  assert.equal(ifjor.driftsinntekter, 725);
+  assert.equal(parseArsregnskap(svar, 2019), null);
+});

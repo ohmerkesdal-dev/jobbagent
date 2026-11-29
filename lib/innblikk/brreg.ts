@@ -4,7 +4,8 @@
 // Endepunkter (åpne, uten nøkkel):
 //   https://data.brreg.no/enhetsregisteret/api/enheter/{orgnr}
 //   https://data.brreg.no/enhetsregisteret/api/enheter/{orgnr}/roller
-//   https://data.brreg.no/regnskapsregisteret/regnskap/{orgnr}   (OpenAPI: /regnskapsregisteret/regnskap/v3/api-docs)
+//   https://data.brreg.no/regnskapsregisteret/regnskap/{orgnr}[?år=YYYY&regnskapstype=SELSKAP|KONSERN]
+//   (OpenAPI: /regnskapsregisteret/regnskap/v3/api-docs)
 // Feltnavnene i Regnskapsregisteret leses defensivt (søk i hele svaret), fordi strukturen er nøstet
 // og kan variere mellom selskap og konsern. Verifiser mot OpenAPI-spesifikasjonen ved første live-test.
 import type { Enhet, Nokkeltall } from "./types";
@@ -97,15 +98,27 @@ export function finnTallFelt(v: unknown, nokler: string[]): number | null {
   return null;
 }
 
-/** Velger selskapsregnskapet (ikke konsern) hvis svaret inneholder flere, og returnerer nøkkeltall. */
-export function parseArsregnskap(json: unknown): Nokkeltall | null {
+function periodeSlutt(r: Json): string {
+  return str(obj(r.regnskapsperiode)?.tilDato) ?? "";
+}
+
+/**
+ * Velger selskapsregnskapet (ikke konsern) hvis svaret inneholder flere, og returnerer nøkkeltall.
+ * Regnskapsregisteret returnerer de siste årene (typisk tre) for både SELSKAP og KONSERN i én liste,
+ * eldste først. Uten `aar` velges nyeste periode; med `aar` velges perioden som slutter det året.
+ * Det åpne API-et har bare loennskostnad og sumDriftskostnad under driftskostnad; varekostnad og
+ * annen driftskostnad finnes ikke der og blir derfor null (de må komme fra saldobalansen).
+ */
+export function parseArsregnskap(json: unknown, aar?: number): Nokkeltall | null {
   const liste = Array.isArray(json) ? json : [json];
-  const kandidater = liste.map(obj).filter((x): x is Json => !!x);
+  let kandidater = liste.map(obj).filter((x): x is Json => !!x);
+  if (aar != null) kandidater = kandidater.filter((r) => periodeSlutt(r).startsWith(String(aar)));
   if (!kandidater.length) return null;
-  const valgt =
-    kandidater.find((r) => String(r.regnskapstype ?? "").toUpperCase() === "SELSKAP") ??
-    kandidater.find((r) => !String(r.regnskapstype ?? "").toUpperCase().includes("KONSERN")) ??
-    kandidater[0];
+  const type = (r: Json) => String(r.regnskapstype ?? "").toUpperCase();
+  const selskap = kandidater.filter((r) => type(r) === "SELSKAP");
+  const ikkeKonsern = kandidater.filter((r) => !type(r).includes("KONSERN"));
+  const utvalg = selskap.length ? selskap : ikkeKonsern.length ? ikkeKonsern : kandidater;
+  const valgt = utvalg.reduce((a, b) => (periodeSlutt(b) > periodeSlutt(a) ? b : a));
   const periode = obj(valgt.regnskapsperiode);
   const fra = str(periode?.fraDato);
   const til = str(periode?.tilDato);
@@ -141,16 +154,22 @@ export async function hentEnhet(orgnr: string): Promise<Enhet | null> {
   return enhet ? parseEnhet(enhet, roller) : null;
 }
 
-/** Henter siste innsendte årsregnskap, og forsøker forrige år med parameteren «år» (verifiseres live). */
+/**
+ * Henter nyeste årsregnskap og året før. Standardsvaret inneholder allerede de siste årene, så forrige år
+ * leses fra samme svar. Mangler det, prøves `?år=<år>&regnskapstype=SELSKAP` (verifisert live: parameteren
+ * virker, og gir 404 for år registeret ikke har).
+ */
 export async function hentArsregnskap(orgnr: string): Promise<{ naa: Nokkeltall | null; ifjor: Nokkeltall | null }> {
   const nr = orgnr.replace(/\s/g, "");
-  const naa = parseArsregnskap(await hentJson(`${BASE}/regnskapsregisteret/regnskap/${nr}`));
-  let ifjor: Nokkeltall | null = null;
+  const alle = await hentJson(`${BASE}/regnskapsregisteret/regnskap/${nr}`);
+  const naa = parseArsregnskap(alle);
   const aar = naa?.periode.til ? Number(naa.periode.til.slice(0, 4)) : null;
-  if (aar) {
+  if (!aar) return { naa, ifjor: null };
+  let ifjor = parseArsregnskap(alle, aar - 1);
+  if (!ifjor) {
     try {
-      const forrige = parseArsregnskap(await hentJson(`${BASE}/regnskapsregisteret/regnskap/${nr}?år=${aar - 1}`));
-      if (forrige && forrige.periode.til.slice(0, 4) === String(aar - 1)) ifjor = forrige;
+      const q = new URLSearchParams({ "år": String(aar - 1), regnskapstype: "SELSKAP" });
+      ifjor = parseArsregnskap(await hentJson(`${BASE}/regnskapsregisteret/regnskap/${nr}?${q}`), aar - 1);
     } catch {
       ifjor = null;
     }

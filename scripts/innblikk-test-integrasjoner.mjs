@@ -30,10 +30,12 @@ async function brreg() {
   if (regnskap.ok) {
     console.log("  nøkler i svaret:", nokler(regnskap.json));
     console.log("  tolket:", JSON.stringify(parseArsregnskap(regnskap.json)));
-    const aar = parseArsregnskap(regnskap.json)?.periode.til.slice(0, 4);
+    const aar = Number(parseArsregnskap(regnskap.json)?.periode.til.slice(0, 4));
     if (aar) {
-      const forrige = await hent(`https://data.brreg.no/regnskapsregisteret/regnskap/${orgnr}?år=${Number(aar) - 1}`, { headers: { Accept: "application/json" } });
-      if (forrige.ok) console.log("  forrige år tolket:", JSON.stringify(parseArsregnskap(forrige.json)?.periode));
+      console.log("  forrige år fra samme svar:", JSON.stringify(parseArsregnskap(regnskap.json, aar - 1)));
+      const q = new URLSearchParams({ "år": String(aar - 1), regnskapstype: "SELSKAP" });
+      const forrige = await hent(`https://data.brreg.no/regnskapsregisteret/regnskap/${orgnr}?${q}`, { headers: { Accept: "application/json" } });
+      if (forrige.ok) console.log("  forrige år via ?år=:", JSON.stringify(parseArsregnskap(forrige.json, aar - 1)?.periode));
     }
   }
 }
