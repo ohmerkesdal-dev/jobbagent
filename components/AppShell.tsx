@@ -36,6 +36,21 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     return pathname === item.href || item.aliases.includes(pathname);
   }
 
+  if (pathname.startsWith("/innblikk")) {
+    return (
+      <>
+        <header className="border-b border-zinc-100 bg-white">
+          <nav className="mx-auto flex items-center px-5 py-3.5 sm:px-8">
+            <span className="text-[15px] font-bold text-black" style={{ letterSpacing: "-0.02em" }}>
+              Innblikk <span className="font-medium text-zinc-400">for regnskapsførere</span>
+            </span>
+          </nav>
+        </header>
+        {children}
+      </>
+    );
+  }
+
   if (pathname.startsWith("/bedrift") || pathname.startsWith("/inn/")) {
     return (
       <>
