@@ -249,7 +249,7 @@ export default function InnblikkPage() {
       )}
 
       <div className="mt-6 inline-flex rounded-2xl bg-zinc-100 p-1 text-sm" role="tablist">
-        {([["kunder", "Kunder"], ["oppslag", "Slå opp bedrift"], ["saldo", "Lim inn saldobalanse"]] as const).map(([id, navn]) => (
+        {([["kunder", "Kunder"], ["oppslag", "Slå opp bedrift"], ["saldo", "Saldobalanse eller SAF-T"]] as const).map(([id, navn]) => (
           <button key={id} role="tab" aria-selected={fane === id} onClick={() => { setFane(id); setAnalyse(null); setFeil(null); }} className={`rounded-xl px-4 py-2 font-medium ${fane === id ? "bg-white text-zinc-950 shadow-sm" : "text-zinc-500"}`}>
             {navn}
           </button>
@@ -346,10 +346,12 @@ export default function InnblikkPage() {
             <div className="grid gap-3 md:grid-cols-2">
               <div>
                 <label htmlFor="saldonaa" className="block text-sm font-medium text-zinc-900">Saldobalanse for perioden</label>
+                <input id="saldonaafil" type="file" accept=".xml,.csv,.txt" aria-label="Last opp SAF-T eller saldobalanse" className="mt-1 block text-xs text-zinc-500" onChange={async (e) => { const f = e.target.files?.[0]; if (f) setSaldoNaa(await f.text()); }} />
                 <textarea id="saldonaa" value={saldoNaa} onChange={(e) => setSaldoNaa(e.target.value)} rows={8} className={`${formControlRounded2xl} mt-1 font-mono text-xs`} />
               </div>
               <div>
                 <label htmlFor="saldoifjor" className="block text-sm font-medium text-zinc-900">Samme periode i fjor (valgfritt)</label>
+                <input id="saldoifjorfil" type="file" accept=".xml,.csv,.txt" aria-label="Last opp SAF-T eller saldobalanse" className="mt-1 block text-xs text-zinc-500" onChange={async (e) => { const f = e.target.files?.[0]; if (f) setSaldoIfjor(await f.text()); }} />
                 <textarea id="saldoifjor" value={saldoIfjor} onChange={(e) => setSaldoIfjor(e.target.value)} rows={8} className={`${formControlRounded2xl} mt-1 font-mono text-xs`} />
               </div>
             </div>

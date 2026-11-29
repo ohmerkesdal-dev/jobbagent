@@ -172,3 +172,87 @@ test("velger nyeste selskapsregnskap fra ekte flerårsstruktur, og kan velge for
   assert.equal(ifjor.driftsinntekter, 725);
   assert.equal(parseArsregnskap(svar, 2019), null);
 });
+
+// ---------- SAF-T ----------
+import { erSaft, lesSaft } from "../lib/innblikk/saft.ts";
+
+const SAFT = `<?xml version="1.0" encoding="UTF-8"?>
+<n1:AuditFile xmlns:n1="urn:StandardAuditFile-Taxation-Financial:NO">
+  <n1:Header>
+    <n1:AuditFileVersion>1.30</n1:AuditFileVersion>
+    <n1:SoftwareCompanyName>Testsystem AS</n1:SoftwareCompanyName>
+    <n1:SoftwareID>Regnskap</n1:SoftwareID>
+    <n1:Company><n1:RegistrationNumber>NO 999 888 777 MVA</n1:RegistrationNumber><n1:Name>Fjordlink Logistikk &amp; Lager AS</n1:Name></n1:Company>
+    <n1:SelectionCriteria><n1:PeriodStart>10</n1:PeriodStart><n1:PeriodStartYear>2026</n1:PeriodStartYear><n1:PeriodEnd>10</n1:PeriodEnd><n1:PeriodEndYear>2026</n1:PeriodEndYear></n1:SelectionCriteria>
+  </n1:Header>
+  <n1:MasterFiles><n1:GeneralLedgerAccounts>
+    <n1:Account><n1:AccountID>1920</n1:AccountID><n1:AccountDescription>Bank</n1:AccountDescription><n1:AccountType>GL</n1:AccountType><n1:OpeningDebitBalance>500000.00</n1:OpeningDebitBalance><n1:ClosingDebitBalance>650000.00</n1:ClosingDebitBalance></n1:Account>
+    <n1:Account><n1:AccountID>3000</n1:AccountID><n1:AccountDescription>Salgsinntekt</n1:AccountDescription><n1:OpeningCreditBalance>30000000.00</n1:OpeningCreditBalance><n1:ClosingCreditBalance>34212000.00</n1:ClosingCreditBalance></n1:Account>
+    <n1:Account><n1:AccountID>40001</n1:AccountID><n1:AccountDescription>Varekjøp</n1:AccountDescription><n1:StandardAccountID>4000</n1:StandardAccountID><n1:OpeningDebitBalance>10000000</n1:OpeningDebitBalance><n1:ClosingDebitBalance>11388000</n1:ClosingDebitBalance></n1:Account>
+    <n1:Account><n1:AccountID>5000</n1:AccountID><n1:AccountDescription>Lønn</n1:AccountDescription><n1:OpeningDebitBalance>15000000</n1:OpeningDebitBalance><n1:ClosingDebitBalance>16700000</n1:ClosingDebitBalance></n1:Account>
+    <n1:Account><n1:AccountID>5400</n1:AccountID><n1:AccountDescription>Arbeidsgiveravgift</n1:AccountDescription><n1:OpeningDebitBalance>2000000</n1:OpeningDebitBalance><n1:ClosingDebitBalance>2353000</n1:ClosingDebitBalance></n1:Account>
+    <n1:Account><n1:AccountID>6300</n1:AccountID><n1:AccountDescription>Leie lokale</n1:AccountDescription><n1:OpeningDebitBalance>2250000</n1:OpeningDebitBalance><n1:ClosingDebitBalance>2500000</n1:ClosingDebitBalance></n1:Account>
+    <n1:Account><n1:AccountID>7100</n1:AccountID><n1:AccountDescription>Bilgodtgjørelse</n1:AccountDescription><n1:OpeningDebitBalance>1000000</n1:OpeningDebitBalance><n1:ClosingDebitBalance>1180000</n1:ClosingDebitBalance></n1:Account>
+    <n1:Account><n1:AccountID>8150</n1:AccountID><n1:AccountDescription>Rentekostnad</n1:AccountDescription><n1:OpeningDebitBalance>100000</n1:OpeningDebitBalance><n1:ClosingDebitBalance>112000</n1:ClosingDebitBalance></n1:Account>
+  </n1:GeneralLedgerAccounts></n1:MasterFiles>
+</n1:AuditFile>`;
+
+test("leser SAF-T: firma, periode og bevegelse i perioden", () => {
+  assert.equal(erSaft(SAFT), true);
+  assert.equal(erSaft(SALDOBALANSE), false);
+  const f = lesSaft(SAFT);
+  assert.equal(f.firma, "Fjordlink Logistikk & Lager AS");
+  assert.equal(f.orgnr, "999888777");
+  assert.deepEqual(f.periode, { fra: "2026-10-01", til: "2026-10-31" });
+  assert.equal(f.programvare, "Testsystem AS Regnskap");
+  const salg = f.saldoer.find((s) => s.konto === "3000");
+  assert.equal(salg.belop, -4212000);
+  assert.ok(f.saldoer.some((s) => s.konto === "4000" && s.belop === 1388000), "sekssifret konto mappes via StandardAccountID");
+  const n = nokkeltallFraSaldoer(f.saldoer, f.periode);
+  assert.equal(n.driftsinntekter, 4212000);
+  assert.equal(n.lonnskostnad, 2053000);
+  assert.equal(n.driftsresultat, 341000);
+});
+
+test("SAF-T avviser filer som ikke er SAF-T", () => {
+  assert.throws(() => lesSaft("<html></html>"), /SAF-T/);
+});
+
+// ---------- Bedriftsprofil fra nettside ----------
+import { lesProfil, tillattUrl, tekstFarge, normHex } from "../lib/innblikk/profil.ts";
+
+const HTML = `<!doctype html><html><head>
+<title>Om oss | Fjordlink Logistikk</title>
+<meta name="theme-color" content="#0B5D8C">
+<link rel="apple-touch-icon" href="/ikoner/apple.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;700&display=swap">
+<style>:root{--brand-accent:#F2A900} body{color:#222;background:#fff} .knapp{background:#0b5d8c} a{color:#0B5D8C} .gul{color:#f2a900}</style>
+</head><body><header><a href="/"><img class="site-logo" src="/img/fjordlink.svg" alt="Fjordlink"></a></header></body></html>`;
+
+test("leser navn, logo, farger og skrift fra nettsiden", () => {
+  const p = lesProfil(HTML, "https://www.fjordlink.example/om-oss");
+  assert.equal(p.navn, "Fjordlink Logistikk");
+  assert.equal(p.logo, "https://www.fjordlink.example/img/fjordlink.svg");
+  assert.equal(p.ikon, "https://www.fjordlink.example/ikoner/apple.png");
+  assert.equal(p.primar, "#0b5d8c");
+  assert.equal(p.tekstPaaPrimar, "#ffffff");
+  assert.ok(p.farger.includes("#f2a900"));
+  assert.ok(!p.farger.includes("#222222"), "grått er ikke merkevarefarge");
+  assert.equal(p.font, "Source Sans 3");
+  assert.ok(p.kilder.some((k) => k.includes("theme-color")));
+});
+
+test("profil uten theme-color bruker CSS-variabel, og kontrastfarge velges riktig", () => {
+  const p = lesProfil(`<title>Bedrift AS</title><style>:root{--color-primary:#c8102e}</style>`, "https://bedrift.example");
+  assert.equal(p.primar, "#c8102e");
+  assert.equal(p.navn, "Bedrift AS");
+  assert.equal(tekstFarge("#f2a900"), "#111111");
+  assert.equal(normHex("rgb(200, 16, 46)"), "#c8102e");
+});
+
+test("profilhenting avviser interne adresser", () => {
+  assert.ok(tillattUrl("bedrift.no"));
+  for (const u of ["http://localhost:3000", "http://127.0.0.1", "http://192.168.1.10", "http://10.0.0.5", "file:///etc/passwd", "http://user:pw@bedrift.no", "http://169.254.169.254/latest"]) {
+    assert.equal(tillattUrl(u), null, u);
+  }
+});
