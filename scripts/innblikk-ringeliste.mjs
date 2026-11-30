@@ -50,7 +50,7 @@ async function hentKode(kode, g) {
 
 if (bareTest) {
   // Én liten spørring for å se at Brønnøysund svarer og at filtrene virker.
-  const g = GRUPPER[2];
+  const g = GRUPPER.find((x) => x.id === "regnskap");
   const { enheter, totalt } = await hentKode("69.2", g);
   const iRegionen = enheter.filter((e) => passer(e, g, regioner, ekskluder)).length;
   console.log(`Brønnøysund svarer. Regnskapsførere med ${g.minAnsatte}–${g.maksAnsatte} ansatte i regionen: ${totalt} (${iRegionen} passer alle filtre).`);

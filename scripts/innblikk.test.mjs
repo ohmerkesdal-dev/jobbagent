@@ -349,7 +349,7 @@ test("ringeliste: region, filtre og ekskludering", () => {
   assert.equal(k.length, 22);
   assert.ok(iRegion("3201", ["0301", "32"]));
   assert.ok(!iRegion("3301", ["0301", "32"]));
-  const g = GRUPPER[0];
+  const g = GRUPPER.find((x) => x.id === "ledere");
   assert.ok(passer(enhet("Frakt AS", "111111111", 120, "0301"), g, ["0301", "32"], []));
   assert.ok(!passer(enhet("Frakt AS", "111111111", 30, "0301"), g, ["0301", "32"], []), "for få ansatte");
   assert.ok(!passer(enhet("Frakt AS", "111111111", 120, "4601"), g, ["0301", "32"], []), "utenfor regionen");
@@ -359,7 +359,7 @@ test("ringeliste: region, filtre og ekskludering", () => {
 });
 
 test("ringeliste: prioritet, bransjespredning og CSV", () => {
-  const g = GRUPPER[0];
+  const g = GRUPPER.find((x) => x.id === "ledere");
   assert.equal(prioritet(100, g), 1);
   assert.equal(prioritet(55, g), 2);
   assert.equal(prioritet(240, g), 3);

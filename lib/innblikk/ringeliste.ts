@@ -15,18 +15,21 @@ export type Gruppe = {
 };
 
 export const GRUPPER: Gruppe[] = [
-  { id: "ledere", navn: "Ledere: mange ute i felt", koder: ["49.4", "52.1", "52.2", "43.2", "41.2", "81.1", "81.2", "87", "88.1", "55.1", "56.1"],
-    minAnsatte: 50, maksAnsatte: 250, maks: 40, spørFor: "Daglig leder eller HR-leder",
-    hvorfor: "50–250 ansatte i en bransje der mange jobber ute i felt eller på gulvet", tester: "V1–V6 (H1–H11)" },
-  { id: "sma", navn: "Små bedrifter: håndverk og byrå", koder: ["43.21", "43.22", "73.1"],
-    minAnsatte: 15, maksAnsatte: 49, maks: 15, spørFor: "Daglig leder",
-    hvorfor: "Tester om behovet også finnes under 50 ansatte", tester: "V7 (H11)" },
   { id: "regnskap", navn: "Regnskapsførere", koder: ["69.2"],
     minAnsatte: 5, maksAnsatte: 40, maks: 15, spørFor: "Daglig leder eller partner",
-    hvorfor: "Mulig partner og salgskanal: har tallene og tilliten hos kundene", tester: "V7 (H12)" },
-  { id: "kommunikasjon", navn: "Kommunikasjonsbyråer", koder: ["70.21", "70.2"],
-    minAnsatte: 5, maksAnsatte: 50, maks: 10, spørFor: "Daglig leder eller rådgiver for intern kommunikasjon",
-    hvorfor: "Vet hva bedrifter betaler for intern kommunikasjon, og kan bli salgskanal", tester: "V4 (H6)" },
+    hvorfor: "Ring først. Har tallene og tilliten hos kundene. Vet hvordan Fiken-kunder og andre selvbetjente kunder klarer seg uten rådgiver", tester: "H12, H13" },
+  { id: "ledere", navn: "Ledere 50–250 ansatte", koder: ["49.4", "52.1", "52.2", "43.2", "41.2", "81.1", "81.2", "87", "88.1", "55.1", "56.1"],
+    minAnsatte: 50, maksAnsatte: 250, maks: 40, spørFor: "Daglig leder eller HR-leder",
+    hvorfor: "Typen bedrift som QuickShip: mange ute i felt eller på gulvet, flere avdelinger. Ofte uten kommunikasjonsansvarlig", tester: "H1–H11, H14" },
+  { id: "handverk", navn: "Håndverkere 15–49 ansatte", koder: ["43.21", "43.22", "43.3", "43.9"],
+    minAnsatte: 15, maksAnsatte: 49, maks: 15, spørFor: "Daglig leder",
+    hvorfor: "Folk ute på jobb hele dagen, sjelden på kontoret. Tester om behovet finnes under 50 ansatte", tester: "H1, H5, H11" },
+  { id: "markedsforing", navn: "Markedsførings- og reklamebyråer", koder: ["73.1"],
+    minAnsatte: 10, maksAnsatte: 100, maks: 10, spørFor: "Daglig leder",
+    hvorfor: "Prosjekter på tvers og høyt tempo. Selger også kommunikasjon til andre, så de vet hva kundene sliter med", tester: "H2, H6, H8" },
+  { id: "kommunikasjon", navn: "Kommunikasjons- og PR-byråer", koder: ["70.21", "70.2"],
+    minAnsatte: 5, maksAnsatte: 50, maks: 10, spørFor: "Rådgiver for intern kommunikasjon eller daglig leder",
+    hvorfor: "Vet hva bedrifter betaler for intern kommunikasjon. Mulig salgskanal, eller konkurrent", tester: "H6, H7, H14" },
 ];
 
 export type Rad = {
