@@ -6,6 +6,7 @@ import { lagTallkort, type Tallkort } from "@/lib/innblikk/tallkort";
 import { byggNotis, notisSomTekst, RYTMER, type Bidrag, type Deling, type Rytme } from "@/lib/innblikk/notis";
 import { byggFakta } from "@/lib/innblikk/tallsjekk";
 import type { Nokkeltall, Sammenligning } from "@/lib/innblikk/types";
+import { Utsending } from "@/components/innblikk/Utsending";
 
 // Redaksjonsrommet: lederen setter sammen notisen.
 // Tallkortene lages av regnskapet. Avdelingslederne og lederen skriver selv. Lederen velger hva som deles og hvor ofte.
@@ -199,6 +200,8 @@ export default function RedaksjonPage() {
               </div>
             </div>
           </section>
+
+          <Utsending notis={notis} brukBidrag={(b) => sett({ bidrag: b })} />
         </div>
 
         {/* Forhåndsvisning */}
@@ -255,7 +258,7 @@ export default function RedaksjonPage() {
             <button type="button" className={buttonPrimary} onClick={kopier}>{kopiert ? "Kopiert" : "Kopier som e-post"}</button>
             <button type="button" className={buttonOutline} onClick={() => setU(START)}>Start på nytt</button>
           </div>
-          <p className="text-xs text-zinc-500">Utsending, lesestatistikk og arkiv kommer i neste versjon. Utkastet lagres i nettleseren din.</p>
+          <p className="text-xs text-zinc-500">Utkastet lagres i nettleseren din til du sender.</p>
         </aside>
       </div>
     </main>

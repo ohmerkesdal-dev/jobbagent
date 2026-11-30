@@ -301,3 +301,37 @@ test("notisen deler bare det lederen har valgt, og sjekker tallene mennesker skr
   assert.match(tekst, /Lager \(Leif\): Ny truck på plass\./);
   assert.ok(!tekst.includes("Lønn"));
 });
+
+// ---------- Utsending ----------
+import { lesMottakerliste, lesAvdelingsliste, notisSomHtml, notisSomEpostTekst, lesestatistikk, vaskNotis } from "../lib/innblikk/utsending.ts";
+
+test("leser mottakere og avdelinger fra innlimte lister", () => {
+  const { mottakere, feil } = lesMottakerliste("Leif Hansen; LEIF@bedrift.no; Lager\nSara Moe, sara@bedrift.no\n\nugyldig linje\nleif@bedrift.no; Leif igjen");
+  assert.equal(mottakere.length, 2);
+  assert.deepEqual(mottakere[0], { navn: "Leif Hansen", epost: "leif@bedrift.no", avdeling: "Lager" });
+  assert.equal(mottakere[1].navn, "Sara Moe");
+  assert.equal(feil.length, 1);
+  const a = lesAvdelingsliste("Lager; Leif Hansen; leif@bedrift.no\nSalg\nkun@epost.no");
+  assert.equal(a.avdelinger.length, 2);
+  assert.deepEqual(a.avdelinger[1], { navn: "Salg", leder: "", epost: "" });
+  assert.equal(a.feil.length, 1);
+});
+
+test("e-posten escaper innhold og har personlig lenke", () => {
+  const n = { bedrift: "Fjord & Co", tittel: "Uke <49>", lederNavn: "Kari", lederTekst: "Hei <script>", kort: [], bidrag: [{ avdeling: "Lager", navn: "", tekst: "Ny truck" }], hyppighet: "Hver uke" };
+  const html = notisSomHtml(n, "https://x.no/innblikk/n/1?m=abc");
+  assert.ok(html.includes("Fjord &amp; Co") && html.includes("Uke &lt;49&gt;") && !html.includes("<script>"));
+  assert.ok(html.includes("https://x.no/innblikk/n/1?m=abc"));
+  assert.match(notisSomEpostTekst(n, "L"), /Lager: Ny truck/);
+  assert.deepEqual(lesestatistikk(48, 39), { lest: 39, totalt: 48, andel: 81 });
+  assert.deepEqual(lesestatistikk(0, 3), { lest: 0, totalt: 0, andel: 0 });
+});
+
+test("notis fra nettleseren vaskes før lagring", () => {
+  assert.equal(vaskNotis(null), null);
+  assert.equal(vaskNotis({ tittel: "  " }), null);
+  const v = vaskNotis({ tittel: "Uke 49", lederTekst: "x".repeat(5000), kort: [{ id: "oms", tittel: "Omsetning", tall: "8 mill.", endring: { tekst: "Opp", retning: "hack" } }], bidrag: [{ avdeling: "Lager", tekst: "" }, { avdeling: "Salg", tekst: "Ok" }] });
+  assert.equal(v.lederTekst.length, 4000);
+  assert.equal(v.kort[0].endring.retning, "flat");
+  assert.equal(v.bidrag.length, 1);
+});
