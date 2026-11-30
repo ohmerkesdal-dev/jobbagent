@@ -147,7 +147,7 @@ button.ghost{background:transparent;border:1px solid var(--line);color:var(--ink
   <header class="top">
     <span class="eyebrow">Innblikk · demo</span>
     <h1>Bli med på ett innspill</h1>
-    <p class="lead" id="leadtxt">Fra noen sier fra ute i felt, til hele bedriften ser hva som skjedde med det. Seks steg, på under to minutter.</p>
+    <p class="lead" id="leadtxt">Fra noen sier fra ute i felt, til hele bedriften ser hva som skjedde med det. Sju steg, på under to minutter.</p>
   </header>
 
   <details class="brand" id="brand">
@@ -197,19 +197,23 @@ button.ghost{background:transparent;border:1px solid var(--line);color:var(--ink
     logistikk: {sted:'lageret', rolle:'Truckfører', navn:'Leif', leder:'Kari, driftssjef',
       innspill:'Truckene står i kø ved port 3 hver morgen mellom 07 og 08. Vi mister nesten en halvtime.',
       tema:'Drift', svar:'Vi flytter to avganger til port 5 fra uke 49. Takk for at du sa fra, Leif.',
-      gjort:'Kø ved port 3 → to avganger flyttet til port 5', hvorfor:'Ny turnus fra januar: hvorfor vi går fra tre til to vaktlag'},
+      gjort:'Kø ved port 3 → to avganger flyttet til port 5', hvorfor:'Ny turnus fra januar: hvorfor vi går fra tre til to vaktlag',
+      gevinst:['12 sjåfører × 25 min × 5 dager','25 timer i uka'], varsel:['Utstyr','5 innspill om skannere som faller ut, fra to lagre de siste 14 dagene'], risiko:'Glatt rampe ved port 2 meldt to ganger', kunde:'Feil leveringsvindu hos en storkunde rettet før klage'},
     beredskap: {sted:'basen', rolle:'Tekniker', navn:'Ingrid', leder:'Morten, baseleder',
       innspill:'Sjekklisten for utstyr er ulik mellom vaktlagene. Det gjør overleveringen tregere enn den trenger å være.',
       tema:'Rutiner', svar:'Vi lager én felles sjekkliste for alle vaktlag. Den gjelder fra 15. desember. Takk, Ingrid.',
-      gjort:'Ulike sjekklister → én felles sjekkliste for alle vaktlag', hvorfor:'Nytt vaktsystem: hvorfor overleveringen flyttes til kl. 07'},
+      gjort:'Ulike sjekklister → én felles sjekkliste for alle vaktlag', hvorfor:'Nytt vaktsystem: hvorfor overleveringen flyttes til kl. 07',
+      gevinst:['10 min kortere overlevering × 3 skift × 7 dager','3,5 timer i uka per base'], varsel:['Utstyr','4 innspill om lading av utstyr fra to baser de siste 14 dagene'], risiko:'Mangelfull merking av oksygenlager meldt fra én base', kunde:'Uklar beskjed til samarbeidende sykehus rettet samme uke'},
     bygg: {sted:'byggeplassen', rolle:'Tømrer', navn:'Ahmed', leder:'Lise, prosjektleder',
       innspill:'Materialene leveres til feil ende av tomta. Vi bærer i en time hver gang det kommer en levering.',
       tema:'Logistikk', svar:'Vi har merket leveringssone ved port B og gitt leverandøren nytt kart. Takk, Ahmed.',
-      gjort:'Levering til feil ende → merket leveringssone ved port B', hvorfor:'Nytt prosjektverktøy: hvorfor vi bytter fra papirtimelister'},
+      gjort:'Levering til feil ende → merket leveringssone ved port B', hvorfor:'Nytt prosjektverktøy: hvorfor vi bytter fra papirtimelister',
+      gevinst:['4 tømrere × 1 time × 3 leveranser','12 timer i uka'], varsel:['HMS','3 innspill om stillaset ved blokk C den siste uka'], risiko:'Manglende rekkverk i trappesjakt meldt og sikret', kunde:'Byggherre fikk varsel om forsinkelse to uker tidligere'},
     handel: {sted:'butikken', rolle:'Butikkmedarbeider', navn:'Sara', leder:'Jonas, regionleder',
       innspill:'Kundene spør om varer vi har på lager i nettbutikken, men vi ser ikke beholdningen der.',
       tema:'Kunde', svar:'Fra uke 50 ser alle butikker nettbutikkens lager i kassesystemet. Takk, Sara.',
-      gjort:'Ser ikke nettlageret → lagerstatus i kassen fra uke 50', hvorfor:'Ny åpningstid i desember: hvorfor vi holder åpent søndager'}
+      gjort:'Ser ikke nettlageret → lagerstatus i kassen fra uke 50', hvorfor:'Ny åpningstid i desember: hvorfor vi holder åpent søndager',
+      gevinst:['Kunder som ellers gikk tomhendt ut','salg som ikke går tapt'], varsel:['Kunde','6 innspill om retur av nettbestillinger i butikk de siste 14 dagene'], risiko:'Tunge løft ved varemottak meldt fra tre butikker', kunde:'Feil pris på hylle rettet før kampanjestart'}
   };
   const FONT = {public:'"Public Sans","Segoe UI",system-ui,sans-serif', nunito:'"Nunito","Segoe UI",system-ui,sans-serif', merri:'"Merriweather",Georgia,serif'};
 
@@ -282,19 +286,24 @@ button.ghost{background:transparent;border:1px solid var(--line);color:var(--ink
       s:b=>desk(`<div class="mail"><div class="sec"><h5>Det viktigste denne uka</h5><span>${esc(b.hvorfor)}. Lønn og antall timer endres ikke.</span></div>
         <div class="sec"><h5>Du sa, vi gjorde</h5><span class="done"><b>✓</b><span>${esc(b.gjort)}</span></span><span class="done"><b>✓</b><span>Kantina holder åpent til nattskiftet har spist</span></span><span class="done"><b>–</b><span>Lønnsslipp på flere språk: ikke nå, kommer med nytt lønnssystem i 2027</span></span></div>
         <div class="sec"><h5>Et spørsmål til deg</h5><span>Hva er det første du ville endret på ${esc(b.sted)}?</span></div></div>`, 'Ukesbrev uke 49')},
-    {t:'Ledelsen ser effekten', who:()=>['L','Ledelsen og styret'],
-      h:()=>'Effekten blir synlig',
-      p:()=>'Ledelsen og styret ser om løftene holdes: hvor mange som sier fra, hvor raskt de får svar, og om folk opplever at det nytter.',
-      why:'Medvirkning blir noe man kan måle og styre etter, ikke bare et ord i verdiene.',
-      s:()=>desk(`<div class="kpis"><div class="kpi"><div class="v">87 %</div><div class="l">svar innen 7 dager</div></div><div class="kpi"><div class="v">3,2</div><div class="l">innspill per 10 ansatte</div></div><div class="kpi"><div class="v">+0,9</div><div class="l">«det nytter å si fra» (1–5)</div></div></div>
-        <svg class="spark" viewBox="0 0 300 60" role="img" aria-label="Andel svar innen 7 dager steg fra 40 til 87 prosent over åtte uker">
-          <line x1="0" y1="59" x2="300" y2="59" stroke="#e1e7e9" stroke-width="1"/>
-          <path d="M0 38 L43 34 L86 30 L129 22 L171 18 L214 12 L257 9 L300 8 L300 60 L0 60 Z" fill="var(--brand-soft)"/>
-          <path d="M0 38 L43 34 L86 30 L129 22 L171 18 L214 12 L257 9 L300 8" fill="none" stroke="var(--brand)" stroke-width="2.5"/>
-          <circle cx="296" cy="8" r="4" fill="var(--brand)"/>
-        </svg>
-        <div class="row small"><span>Uke 1</span><span>Uke 8</span></div>
-        <span class="sample">Eksempeltall fra en tenkt pilot på åtte uker.</span>`, 'Oversikt for ledelsen')}
+    {t:'Tidlig varsel', who:()=>['L','Ledelsen'],
+      h:()=>'Ledelsen ser mønstrene før de blir problemer',
+      p:()=>'Innblikk samler innspillene i temaer. Når flere sier det samme fra ulike steder, får ledelsen et varsel. Før det blir en skade, en tapt kunde eller en oppsigelse.',
+      why:'Dette har nesten ingen ledere i dag: en ukentlig oversikt over hva som skjer ute i felt, med folks egne ord.',
+      s:b=>desk(`<div class="item hot"><div class="row"><b>Varsel: ${esc(b.varsel[0])}</b><span class="tag due">Øker</span></div><span>${esc(b.varsel[1])}.</span><div class="opts"><span class="on">Gi en eier</span><span>Ta opp på allmøtet</span><span>Følg med</span></div></div>
+        <div class="row"><b>Temaer denne måneden</b><span class="small">innspill</span></div>
+        ${[[b.varsel[0],9,90],['Rutiner',6,60],[b.tema,4,40],['Arbeidsmiljø',3,30]].map(([t,n,w]) => `<div><div class="row small"><span>${esc(t)}</span><span>${n}</span></div><div class="prog"><i style="width:${w}%"></i></div></div>`).join('')}
+        <span class="sample">Eksempeldata.</span>`, 'Oversikt for ledelsen')},
+    {t:'Hva det er verdt', who:()=>['S','Ledelsen og styret'],
+      h:()=>'Verdien blir synlig',
+      p:()=>'Hver endring får et enkelt regnestykke, laget sammen med den som sa fra. Ledelsen og styret ser hva medvirkning gir: tid spart, risiko fanget opp og kunder som ikke gikk tapt.',
+      why:'Bedriften kan også vise at de ansatte er informert og hørt ved endringer, slik arbeidsmiljøloven § 4-2 krever.',
+      s:b=>desk(`<div class="row"><b>Dette har innspill gitt i november</b></div>
+        <div class="item"><span class="small">Gjennomført</span><b>${esc(b.gjort)}</b><div class="row small"><span>${esc(b.gevinst[0])}</span><b>= ${esc(b.gevinst[1])}</b></div></div>
+        <div class="item"><span class="small">Risiko fanget opp</span><b>${esc(b.risiko)}</b></div>
+        <div class="item"><span class="small">Kunde</span><b>${esc(b.kunde)}</b></div>
+        <div class="kpis"><div class="kpi"><div class="v">87 %</div><div class="l">svar innen 7 dager</div></div><div class="kpi"><div class="v">14</div><div class="l">endringer fra ansatte</div></div><div class="kpi"><div class="v">+0,9</div><div class="l">«det nytter å si fra» (1–5)</div></div></div>
+        <span class="sample">Eksempeltall. I en pilot lages regnestykkene med bedriftens egne tall.</span>`, 'Styrerapport')}
   ];
 
   function tegnSteg(){
