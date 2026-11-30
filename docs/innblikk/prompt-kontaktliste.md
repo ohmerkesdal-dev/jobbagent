@@ -1,47 +1,38 @@
-# Instruks til Claude i VS Code: kontaktliste for Innblikk-intervjuer
+# Ringeliste for Innblikk-intervjuer
 
-Lim inn teksten under i Claude i VS Code (i jobbagent-repoet, branch `claude/jobbagent-recruiter-module-hqi6bd`).
-Fyll inn de tre feltene i hakeparentes først.
+Den gamle instruksen her lot Claude i VS Code velge næringskoder, filtre og grupper på egen hånd.
+Det ga lister om noe helt annet (revisjonsplikt). Den er erstattet av et skript som gjør det samme hver gang.
 
----
+## Kjør
 
-Jeg skal intervjue bedrifter for å validere ideen Innblikk. Les først `docs/innblikk/intervjuguide.md`. Den har hypotesene (H1–H10) og intervjuguidene per gruppe.
+I jobbagent-repoet, på en maskin der data.brreg.no er tilgjengelig:
 
-Lag én Excel-fil, `innblikk/kontaktliste.xlsx`, med disse fanene:
+```
+node scripts/innblikk-ringeliste.mjs --test
+node scripts/innblikk-ringeliste.mjs --ekskluder "QuickShip"
+```
 
-**1. Oversikt.** Én tabell med antall kontakter per gruppe, hvilke hypoteser hver gruppe tester, og rekkefølgen jeg bør ringe i.
+Den første linjen sjekker bare at Brønnøysund svarer. Den andre lager `innblikk/ringeliste.csv`, som du åpner i Excel.
 
-**2. Ledere** (kjernegruppen, ca. 30 bedrifter). Bedrifter med 50–250 ansatte der mange jobber ute i felt eller på gulvet. Ta 5 bedrifter fra hver av disse bransjene:
-- transport og logistikk
-- bygg og anlegg
-- elektro og rør
-- renhold og eiendomsdrift
-- private helse- og omsorgstjenester
-- hotell og servering
+Hvis du bruker Claude i VS Code, skriv bare: «Kjør `node scripts/innblikk-ringeliste.mjs --ekskluder "QuickShip"` og vis meg oppsummeringen.» Ikke be den lage listen selv.
 
-**3. Små bedrifter** (ca. 10). 15–49 ansatte: håndverkere og markedsføringsbyråer. De tester om problemet også finnes i mindre bedrifter (H9).
+## Hva listen inneholder
 
-**4. Regnskapsførere** (ca. 10). Regnskapsbyråer med 5–40 ansatte (H10).
+| Gruppe | Ansatte | Bransjer (næringskode) | Antall |
+|---|---|---|---|
+| Ledere: mange ute i felt | 50–250 | godstransport 49.4, lager 52.1, transporttjenester 52.2, elektro/rør 43.2, bygg 41.2, renhold og vaktmester 81.1/81.2, pleie 87, hjemmetjenester 88.1, hotell 55.1, restaurant 56.1 | 40 |
+| Små bedrifter | 15–49 | elektro 43.21, rør 43.22, reklame 73.1 | 15 |
+| Regnskapsførere | 5–40 | 69.2 | 15 |
+| Kommunikasjonsbyråer | 5–50 | 70.21 / 70.2 | 10 |
 
-**5. Kommunikasjonsbyråer** (ca. 5). PR- og kommunikasjonsbyråer med 5–50 ansatte. De kan bli en salgskanal, og de vet hva bedrifter betaler for intern kommunikasjon (H5).
+- **Region:** Oslo (0301) og alle 21 kommuner i Akershus. Endre med `--region "0301,32"`. Et firesifret kommunenummer gir én kommune, «32» gir hele Akershus.
+- **Utelatt:** konkurs, under avvikling og alt du sender med `--ekskluder`. Du kan oppgi navn eller orgnr, skilt med komma.
+- **Prioritet:**
+  - 1: midt i målgruppen.
+  - 2: passer.
+  - 3: i ytterkant av størrelsen.
+- **Spredning:** maks en femdel av hver gruppe fra samme bransje, så én bransje ikke tar over.
+- **Kolonner:** Prioritet, Gruppe, Bedrift, Orgnr, Ansatte, Bransje, Næringskode, Kommune, Daglig leder, Spør etter, Nettside, Brønnøysund-lenke, Telefon, Hvorfor de er med, Tester, Status, Notat.
+- **Telefon:** står tom. Slå opp nummeret på 1881 eller Proff når du ringer. Skriptet finner aldri på nummer.
 
-**6. Store, til læring** (maks 5). For eksempel Orkla og OBOS. De er større enn målgruppen, så be om en samtale med HR eller internkommunikasjon for å lære hvordan store gjør det. Ikke for salg.
-
-**7. Ansattsiden.** Ingen bedriftsliste. Lag en kort liste over hvilke roller jeg bør finne (tillitsvalgt, verneombud, formann eller arbeidsleder) og hvordan jeg finner dem: via eget nettverk, eller ved å spørre lederne jeg intervjuer.
-
-**8. Spørsmål.** Kopier hypotesene og hovedspørsmålene fra intervjuguiden, med én kolonne per gruppe som viser hvilke spørsmål som gjelder for den.
-
-Kolonner i fanene 2–6: Prioritet (1–3), Bedrift, Orgnr, Ansatte, Næringskode og navn, Kommune, Hjemmeside, Daglig leder, Hvem jeg skal be om (rolle), Hvorfor de er interessante (én linje), Hypoteser, Status (tom), Notat (tom).
-
-**Slik finner du bedriftene:**
-- Bruk Brønnøysundregistrenes åpne API (Enhetsregisteret). Sjekk dokumentasjonen for riktige parameternavn for antall ansatte, næringskode og kommune før du bruker dem. Sjekk også om næringskodene er etter gammel standard (SN2007) eller ny (SN2025), og bruk den registeret bruker nå.
-- Daglig leder finner du i rolle-oppslaget for hver bedrift.
-- Region: [fylke eller kommuner, f.eks. Oslo og Viken].
-- Ta bare med aktive bedrifter: ikke konkurs, ikke under avvikling.
-- Prioritet 1: flest ansatte i felt, og tegn på endring hvis det er synlig i offentlige data (for eksempel ny daglig leder eller nylig fusjon). Prioritet 3: usikker match.
-
-**Ikke ta med:** [QuickShip, arbeidsgiveren min og kundene våre].
-
-**Ikke finn på noe.** Hver bedrift skal komme fra registeret, med orgnr. Ikke skriv inn telefonnumre, e-postadresser eller fakta du ikke har hentet fra en kilde. Telefonnumre finner jeg selv.
-
-Til slutt: vis meg 5 av bedriftene i hver fane, og si hvor mange du fant totalt. Si også hvilke parametere og næringskoder du endte med å bruke.
+Utskriften viser hvor mange treff hver næringskode ga. Hvis en kode gir 0, er koden feil. Hvis en melding sier «hentet bare X av Y», ble ikke alle hentet. Gruppene og kodene endrer du i `lib/innblikk/ringeliste.ts`.

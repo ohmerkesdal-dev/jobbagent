@@ -335,3 +335,44 @@ test("notis fra nettleseren vaskes før lagring", () => {
   assert.equal(v.kort[0].endring.retning, "flat");
   assert.equal(v.bidrag.length, 1);
 });
+
+import { GRUPPER, kommunenumre, iRegion, passer, prioritet, tilRad, velg, tilCsv } from "../lib/innblikk/ringeliste.ts";
+
+const enhet = (navn, orgnr, ansatte, kommunenummer, kode = "49.410", ekstra = {}) => ({
+  navn, organisasjonsnummer: orgnr, antallAnsatte: ansatte, naeringskode1: { kode, beskrivelse: "Godstransport på vei" },
+  forretningsadresse: { kommunenummer, kommune: kommunenummer === "0301" ? "OSLO" : "BÆRUM" }, ...ekstra,
+});
+
+test("ringeliste: region, filtre og ekskludering", () => {
+  const k = kommunenumre(["0301", "32"]);
+  assert.equal(k[0], "0301");
+  assert.equal(k.length, 22);
+  assert.ok(iRegion("3201", ["0301", "32"]));
+  assert.ok(!iRegion("3301", ["0301", "32"]));
+  const g = GRUPPER[0];
+  assert.ok(passer(enhet("Frakt AS", "111111111", 120, "0301"), g, ["0301", "32"], []));
+  assert.ok(!passer(enhet("Frakt AS", "111111111", 30, "0301"), g, ["0301", "32"], []), "for få ansatte");
+  assert.ok(!passer(enhet("Frakt AS", "111111111", 120, "4601"), g, ["0301", "32"], []), "utenfor regionen");
+  assert.ok(!passer(enhet("Frakt AS", "111111111", 120, "0301", "49.410", { konkurs: true }), g, ["0301", "32"], []));
+  assert.ok(!passer(enhet("QuickShip Logistics AS", "222222222", 120, "0301"), g, ["0301", "32"], ["quickship"]));
+  assert.ok(!passer(enhet("Annet AS", "333333333", 120, "0301"), g, ["0301", "32"], ["333 333 333"]));
+});
+
+test("ringeliste: prioritet, bransjespredning og CSV", () => {
+  const g = GRUPPER[0];
+  assert.equal(prioritet(100, g), 1);
+  assert.equal(prioritet(55, g), 2);
+  assert.equal(prioritet(240, g), 3);
+  const rader = [];
+  for (let i = 0; i < 20; i++) rader.push(tilRad(enhet(`Frakt ${i} AS`, String(100000000 + i), 100, "0301"), g, null));
+  rader.push(tilRad(enhet("Renhold AS", "999999999", 80, "3201", "81.210"), g, "Kari Nordmann"));
+  const valgt = velg(rader, 10);
+  assert.equal(valgt.length, 4, "maks 3 per bransje når maks er 10, pluss renhold");
+  assert.ok(valgt.some((r) => r.navn === "Renhold AS"));
+  const csv = tilCsv([rader.at(-1), tilRad(enhet('Navn; med "tegn"', "123", 100, "0301"), g, null)]);
+  assert.ok(csv.startsWith("﻿Prioritet;Gruppe;Bedrift"));
+  assert.ok(csv.includes("Renhold AS;999999999;80"));
+  assert.ok(csv.includes("Kari Nordmann"));
+  assert.ok(csv.includes('"Navn; med ""tegn"""'));
+  assert.ok(csv.includes("https://virksomhet.brreg.no/nb/oppslag/enheter/999999999"));
+});
