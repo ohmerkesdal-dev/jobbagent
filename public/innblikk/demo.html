@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head><body>
+<title>Innblikk demo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:wght@400;500;600;700&family=Merriweather:wght@400;700&family=Nunito:wght@400;600;700&display=swap">
+<style>
+/* Layout: en historie i seks steg. Fortelling til venstre, skjermen til høyre. Merkevarefargen kan byttes live. */
+:root{
+  --bg:#F3F6F6; --surface:#FFFFFF; --ink:#16222B; --muted:#5A6B71; --line:#DAE3E5; --soft:#EAF1F0;
+  --brand:#0E5A52; --brand-ink:#FFFFFF; --brand-soft:#E2EFEB;
+  --good:#1C6B3A; --warn:#8A5A00; --bad:#8A1C12;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"Public Sans","Segoe UI",system-ui,sans-serif;
+  --f-app:var(--f-body);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1517; --surface:#162125; --ink:#E5EDEF; --muted:#9BB0B5; --line:#2A3A3F; --soft:#1B2A2E;
+  --good:#7FD49B; --warn:#F0C46A; --bad:#F29A8E; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1517; --surface:#162125; --ink:#E5EDEF; --muted:#9BB0B5; --line:#2A3A3F; --soft:#1B2A2E;
+  --good:#7FD49B; --warn:#F0C46A; --bad:#F29A8E; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 56px}
+.wrap{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
+p{margin:0}
+.muted{color:var(--muted)} .small{font-size:13px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+button,input,select{font:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+/* topp */
+header.top{padding-block:24px 0;display:flex;flex-direction:column;gap:8px}
+header.top h1{font-size:clamp(28px,5vw,42px)}
+.lead{color:var(--muted);max-width:64ch;font-size:16px}
+
+/* merkevarepanel */
+details.brand{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+details.brand summary{cursor:pointer;padding:14px 16px;font-weight:600;display:flex;align-items:center;gap:10px;list-style:none}
+details.brand summary::-webkit-details-marker{display:none}
+.swatch{width:18px;height:18px;border-radius:50%;background:var(--brand);border:2px solid var(--surface);box-shadow:0 0 0 1px var(--line);flex:none}
+.bp{padding:0 16px 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;align-items:end}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field label{font-size:13px;font-weight:600}
+.field input[type=text],.field select{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+.field input[type=color]{width:100%;height:40px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:3px}
+.field input[type=file]{font-size:13px;color:var(--muted);max-width:100%}
+.bp .hint{grid-column:1/-1;font-size:12px;color:var(--muted)}
+button.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:8px 12px;cursor:pointer;font-weight:600}
+
+/* steg */
+.steps{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.steps button{flex:1 0 auto;min-width:120px;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;gap:2px}
+.steps button .n{font-size:12px;color:var(--muted);font-weight:600}
+.steps button .t{font-weight:600;font-size:14px;white-space:nowrap}
+.steps button[aria-current="step"]{border-color:var(--brand);box-shadow:inset 0 -3px 0 var(--brand)}
+.steps button.done .n{color:var(--good)}
+
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:28px}
+@media (max-width:860px){.stage{grid-template-columns:1fr;padding:18px;gap:20px}}
+.story{display:flex;flex-direction:column;gap:14px}
+.story h2{font-size:clamp(22px,3.4vw,30px)}
+.story .who{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--muted)}
+.story .who i{width:26px;height:26px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700}
+.story .why{border-left:3px solid var(--brand);padding-left:12px;color:var(--muted)}
+.nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{background:var(--brand);color:var(--brand-ink);border:1px solid var(--brand);border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer}
+.btn.sec{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:disabled{opacity:.4;cursor:default}
+
+/* skjermer */
+.screen{display:flex;justify-content:center;min-width:0}
+.phone{width:300px;max-width:100%;border-radius:38px;background:#0f1416;padding:10px;box-shadow:0 18px 40px rgba(10,20,25,.18)}
+.phone .in{background:#fff;color:#16222b;border-radius:30px;overflow:hidden;min-height:540px;display:flex;flex-direction:column;font-family:var(--f-app)}
+.notch{height:22px;display:flex;justify-content:center;align-items:center}
+.notch span{width:90px;height:6px;border-radius:9px;background:#e3e7e9}
+.appbar{background:var(--brand);color:var(--brand-ink);padding:12px 16px;display:flex;align-items:center;gap:10px}
+.appbar .logo{width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.18);display:grid;place-items:center;font-weight:700;font-size:13px;overflow:hidden;flex:none}
+.appbar .logo img{width:100%;height:100%;object-fit:contain;background:#fff}
+.appbar b{font-size:15px;display:block;line-height:1.2}
+.appbar small{opacity:.85;font-size:11px}
+.app{padding:16px;display:flex;flex-direction:column;gap:12px;flex:1;font-size:14px}
+.app h4{margin:0;font-size:17px;font-family:var(--f-app)}
+.ta{border:1px solid #d7dfe2;border-radius:10px;padding:10px;min-height:96px;background:#f8fafa;line-height:1.45}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tog{width:38px;height:22px;border-radius:99px;background:var(--brand);position:relative;flex:none}
+.tog::after{content:"";position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:12px;padding:3px 9px;border-radius:99px;background:#eef2f3;color:#3c4b51;font-weight:600}
+.chip.on{background:var(--brand);color:var(--brand-ink)}
+.abtn{background:var(--brand);color:var(--brand-ink);text-align:center;border-radius:10px;padding:11px;font-weight:700;margin-top:auto}
+.foot{font-size:10px;color:#8a989d;text-align:center;padding:8px 0 12px}
+.receipt{display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding-top:18px}
+.check{width:64px;height:64px;border-radius:50%;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;font-size:30px;font-weight:700}
+.timeline{display:flex;flex-direction:column;gap:0;margin-top:6px;text-align:left;width:100%}
+.timeline div{display:flex;gap:10px;padding:6px 0;font-size:13px;align-items:flex-start}
+.timeline .dot{width:10px;height:10px;border-radius:50%;margin-top:5px;flex:none;background:#cfd8db}
+.timeline .dot.on{background:var(--brand)}
+.msg{background:#f2f5f6;border-radius:14px;padding:12px;font-size:14px;line-height:1.45}
+.msg.me{background:var(--brand-soft);align-self:flex-end;max-width:85%}
+.msg .from{font-size:11px;font-weight:700;color:#5a6b71;display:block;margin-bottom:4px}
+
+.desk{width:100%;max-width:560px;border-radius:12px;border:1px solid #d7dfe2;background:#fff;color:#16222b;overflow:hidden;box-shadow:0 18px 40px rgba(10,20,25,.12);font-family:var(--f-app)}
+.desk .bar{display:flex;gap:6px;padding:9px 12px;background:#eef2f3}
+.desk .bar i{width:10px;height:10px;border-radius:50%;background:#cfd8db}
+.desk .appbar{border-radius:0}
+.desk .body{padding:16px;display:flex;flex-direction:column;gap:12px;font-size:14px}
+.item{border:1px solid #e1e7e9;border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.item.hot{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:#eef2f3;color:#3c4b51;white-space:nowrap}
+.tag.due{background:#fdebd0;color:#7a4b00}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.opts span{border:1px solid #d7dfe2;border-radius:8px;padding:7px;text-align:center;font-size:12px;font-weight:600}
+.opts span.on{border-color:var(--brand);background:var(--brand-soft);color:#16222b}
+.prog{height:8px;border-radius:99px;background:#e6ecee;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--brand)}
+.mail h5{margin:0;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#5a6b71}
+.mail .sec{display:flex;flex-direction:column;gap:6px;padding-bottom:10px;border-bottom:1px solid #eef2f3}
+.mail .sec:last-child{border-bottom:0}
+.mail .done{display:flex;gap:8px;align-items:flex-start}
+.mail .done b{color:var(--brand)}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.kpi{border:1px solid #e1e7e9;border-radius:10px;padding:10px}
+.kpi .v{font-family:var(--f-display);font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.kpi .l{font-size:11px;color:#5a6b71}
+.spark{width:100%;height:60px;display:block}
+.sample{font-size:11px;color:#8a989d}
+
+/* bunn */
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card b.big{font-family:var(--f-display);font-size:19px}
+.vs{display:flex;flex-direction:column;gap:6px;font-size:14px}
+.vs s{color:var(--muted)}
+@media (max-width:480px){.phone .in{min-height:500px}.kpi .v{font-size:20px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.fade{animation:fade .25s ease}
+@keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <span class="eyebrow">Innblikk · demo</span>
+    <h1>Bli med på ett innspill</h1>
+    <p class="lead" id="leadtxt">Fra noen sier fra ute i felt, til hele bedriften ser hva som skjedde med det. Seks steg, på under to minutter.</p>
+  </header>
+
+  <details class="brand" id="brand">
+    <summary><span class="swatch"></span><span id="brandsum">Vis demoen i en bedrifts design</span></summary>
+    <div class="bp">
+      <div class="field"><label for="b-navn">Bedriftens navn</label><input type="text" id="b-navn" placeholder="F.eks. Fjordlink Logistikk" autocomplete="off"></div>
+      <div class="field"><label for="b-farge">Hovedfarge</label><input type="color" id="b-farge" value="#0e5a52"></div>
+      <div class="field"><label for="b-logo">Logo (valgfritt)</label><input type="file" id="b-logo" accept="image/*"></div>
+      <div class="field"><label for="b-font">Skrift</label><select id="b-font"><option value="public">Nøytral</option><option value="nunito">Rund og vennlig</option><option value="merri">Klassisk</option></select></div>
+      <div class="field"><label for="b-bransje">Bransje</label><select id="b-bransje"><option value="logistikk">Transport og logistikk</option><option value="beredskap">Helse og beredskap</option><option value="bygg">Bygg og anlegg</option><option value="handel">Handel og butikk</option></select></div>
+      <div class="field"><button type="button" class="ghost" id="b-reset">Tilbakestill</button></div>
+      <p class="hint">Alt du fyller inn, blir bare i nettleseren din. I den ferdige tjenesten henter Innblikk farger, logo og skrift selv fra bedriftens nettadresse.</p>
+    </div>
+  </details>
+
+  <nav class="steps" id="steps" aria-label="Steg i historien"></nav>
+
+  <section class="stage" aria-live="polite">
+    <div class="story" id="story"></div>
+    <div class="screen" id="screen"></div>
+  </section>
+
+  <div class="grid3">
+    <div class="card"><span class="eyebrow">Løfte 1</span><b class="big">Svar innen 7 dager</b><p class="muted">Alle som sier fra, får svar. Fristen er synlig for lederen og for den som spurte.</p></div>
+    <div class="card"><span class="eyebrow">Løfte 2</span><b class="big">Nei med begrunnelse</b><p class="muted">Et nei er et svar. Ingen innspill blir liggende i en skuff.</p></div>
+    <div class="card"><span class="eyebrow">Løfte 3</span><b class="big">Du sa, vi gjorde</b><p class="muted">Hver uke ser alle hva som er endret fordi noen sa fra.</p></div>
+  </div>
+  <div class="card">
+    <b class="big">Det Innblikk erstatter</b>
+    <div class="vs">
+      <span><s>Forslagskassen ingen tømmer</s> → innspill med eier og frist</span>
+      <span><s>Teams-tråder de ute i felt aldri leser</s> → ett kort brev hver fredag, også på telefon og opplest</span>
+      <span><s>Medarbeiderundersøkelsen én gang i året</s> → en puls som viser om folk forsto beskjeden</span>
+      <span><s>Ryktene på pauserommet</s> → hvorfor-forklaringen før endringen kommer</span>
+    </div>
+  </div>
+  <p class="small muted">Alle navn, innspill og tall i demoen er eksempler.</p>
+</div>
+
+<script>
+(function(){
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const store = {get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+  const BRANSJE = {
+    logistikk: {sted:'lageret', rolle:'Truckfører', navn:'Leif', leder:'Kari, driftssjef',
+      innspill:'Truckene står i kø ved port 3 hver morgen mellom 07 og 08. Vi mister nesten en halvtime.',
+      tema:'Drift', svar:'Vi flytter to avganger til port 5 fra uke 49. Takk for at du sa fra, Leif.',
+      gjort:'Kø ved port 3 → to avganger flyttet til port 5', hvorfor:'Ny turnus fra januar: hvorfor vi går fra tre til to vaktlag'},
+    beredskap: {sted:'basen', rolle:'Tekniker', navn:'Ingrid', leder:'Morten, baseleder',
+      innspill:'Sjekklisten for utstyr er ulik mellom vaktlagene. Det gjør overleveringen tregere enn den trenger å være.',
+      tema:'Rutiner', svar:'Vi lager én felles sjekkliste for alle vaktlag. Den gjelder fra 15. desember. Takk, Ingrid.',
+      gjort:'Ulike sjekklister → én felles sjekkliste for alle vaktlag', hvorfor:'Nytt vaktsystem: hvorfor overleveringen flyttes til kl. 07'},
+    bygg: {sted:'byggeplassen', rolle:'Tømrer', navn:'Ahmed', leder:'Lise, prosjektleder',
+      innspill:'Materialene leveres til feil ende av tomta. Vi bærer i en time hver gang det kommer en levering.',
+      tema:'Logistikk', svar:'Vi har merket leveringssone ved port B og gitt leverandøren nytt kart. Takk, Ahmed.',
+      gjort:'Levering til feil ende → merket leveringssone ved port B', hvorfor:'Nytt prosjektverktøy: hvorfor vi bytter fra papirtimelister'},
+    handel: {sted:'butikken', rolle:'Butikkmedarbeider', navn:'Sara', leder:'Jonas, regionleder',
+      innspill:'Kundene spør om varer vi har på lager i nettbutikken, men vi ser ikke beholdningen der.',
+      tema:'Kunde', svar:'Fra uke 50 ser alle butikker nettbutikkens lager i kassesystemet. Takk, Sara.',
+      gjort:'Ser ikke nettlageret → lagerstatus i kassen fra uke 50', hvorfor:'Ny åpningstid i desember: hvorfor vi holder åpent søndager'}
+  };
+  const FONT = {public:'"Public Sans","Segoe UI",system-ui,sans-serif', nunito:'"Nunito","Segoe UI",system-ui,sans-serif', merri:'"Merriweather",Georgia,serif'};
+
+  // En lokal demo laget av scripts/innblikk-demo-merkevare.mjs har bedriftens profil innebygd.
+  const P = window.INNBLIKK_PROFIL || null;
+  if (P && P.font && !FONT.egen) FONT.egen = '"' + String(P.font).replace(/["\\]/g,'') + '","Segoe UI",system-ui,sans-serif';
+  const START = P ? {navn:P.navn||'', farge:P.farge||'#0e5a52', font:P.font?'egen':'public', bransje:P.bransje||'logistikk', logo:P.logo||null}
+                  : {navn:'', farge:'#0e5a52', font:'public', bransje:'logistikk', logo:null};
+  const S = Object.assign({}, START, P ? {} : (store.get('ib-demo') || {}));
+  let steg = 0;
+
+  const rgb = h => [1,3,5].map(i => parseInt(h.slice(i,i+2),16)/255);
+  const lum = h => { const [r,g,b] = rgb(h).map(v => v<=.03928 ? v/12.92 : ((v+.055)/1.055)**2.4); return .2126*r+.7152*g+.0722*b; };
+  const ink = h => ((1.05)/(lum(h)+.05) >= (lum(h)+.05)/(lum('#111111')+.05)) ? '#ffffff' : '#111111';
+  const mix = (h, a) => { const [r,g,b] = rgb(h).map(v => Math.round((v*a + (1-a))*255)); return `rgb(${r},${g},${b})`; };
+
+  function tema(){
+    const r = document.documentElement.style;
+    r.setProperty('--brand', S.farge);
+    r.setProperty('--brand-ink', ink(S.farge));
+    r.setProperty('--brand-soft', mix(S.farge, .14));
+    r.setProperty('--f-app', FONT[S.font] || FONT.public);
+    $('#brandsum').textContent = S.navn ? `Vist som ${S.navn}` : 'Vis demoen i en bedrifts design';
+    if (!P) store.set('ib-demo', S);
+  }
+  const firma = () => S.navn || 'Fjordlink Logistikk';
+  const init = () => firma().split(/\s+/).map(w => w[0]).join('').slice(0,2).toUpperCase();
+  const logo = () => (S.logo && /^(https:\/\/|data:image\/)/.test(S.logo)) ? `<img src="${esc(S.logo)}" alt="">` : esc(init());
+  const appbar = (under) => `<div class="appbar"><span class="logo">${logo()}</span><span><b>${esc(firma())}</b><small>${esc(under)}</small></span></div>`;
+  const phone = (inner, under) => `<div class="phone"><div class="in"><div class="notch"><span></span></div>${appbar(under)}<div class="app">${inner}</div><div class="foot">Drevet av Innblikk</div></div></div>`;
+  const desk = (inner, under) => `<div class="desk"><div class="bar"><i></i><i></i><i></i></div>${appbar(under)}<div class="body">${inner}</div><div class="foot">Drevet av Innblikk</div></div>`;
+
+  const STEG = [
+    {t:'Sier fra', who:b=>[b.navn[0], `${b.navn}, ${b.rolle.toLowerCase()} på ${b.sted}`],
+      h:b=>`${b.navn} skanner QR-koden på pauserommet`,
+      p:b=>`Ingen app å laste ned og ingen innlogging. ${b.navn} skriver med egne ord, velger språk og kan være anonym.`,
+      why:'De som jobber ute i felt, sier sjelden fra i et Teams-møte. Her tar det 30 sekunder.',
+      s:b=>phone(`<h4>Si fra</h4><div class="ta">${esc(b.innspill)}</div>
+        <div class="chips"><span class="chip on">Norsk</span><span class="chip">English</span><span class="chip">Polski</span></div>
+        <div class="row"><span>Send anonymt</span><span class="tog" aria-hidden="true"></span></div>
+        <div class="abtn">Send</div>`, 'Si fra')},
+    {t:'Får kvittering', who:b=>[b.navn[0], b.navn],
+      h:()=>'Kvittering med en frist',
+      p:b=>`${b.navn} får beskjed med en gang: innspillet er mottatt, og svaret kommer innen 7 dager. Fristen er et løfte fra ledelsen.`,
+      why:'Det er ikke stillheten før svaret folk husker. Det er om de fikk svar.',
+      s:b=>phone(`<div class="receipt"><div class="check" aria-hidden="true">✓</div><h4>Takk, vi har fått det</h4><p>Du får svar senest <b>fredag 11. desember</b>.</p>
+        <div class="timeline"><div><span class="dot on"></span><span>Mottatt i dag kl. 07.42</span></div><div><span class="dot on"></span><span>Sendt til ${esc(b.leder)}</span></div><div><span class="dot"></span><span>Svar</span></div><div><span class="dot"></span><span>Med i ukesbrevet</span></div></div></div>`, 'Kvittering')},
+    {t:'Lederen svarer', who:b=>[b.leder[0], b.leder],
+      h:()=>'Lederens fem minutter hver mandag',
+      p:b=>`${b.leder.split(',')[0]} ser alt som venter, sortert etter frist. Innblikk foreslår et svar. Lederen velger ja, vurderes eller nei med begrunnelse, og trykker send.`,
+      why:'Ingen nye møter. Fem minutter i uka, og ingen innspill blir glemt.',
+      s:b=>desk(`<div class="row"><b>Venter på deg</b><span class="tag due">2 med frist denne uka</span></div>
+        <div class="item hot"><div class="row"><b>${esc(b.tema)}</b><span class="tag due">Frist fre. 11.12</span></div><span>${esc(b.innspill)}</span>
+        <div class="opts"><span class="on">Vi gjør det</span><span>Vurderes</span><span>Ikke nå</span></div>
+        <div class="ta" style="min-height:0">${esc(b.svar)}</div></div>
+        <div class="item"><div class="row"><span>Hvem eier saken om parkering?</span><span class="tag">Uten eier</span></div></div>
+        <div><div class="row small"><span>Lederens fem minutter</span><span>3 av 4 gjort</span></div><div class="prog"><i style="width:75%"></i></div></div>`, 'Lederens fem minutter')},
+    {t:'Får svar', who:b=>[b.navn[0], b.navn],
+      h:()=>'Svaret kommer på telefonen',
+      p:b=>`Tre dager etter at ${b.navn} sa fra, kommer svaret. Med navn på den som har ansvaret og når det skjer.`,
+      why:'Når folk ser at det nytter å si fra, sier flere fra. Da får ledelsen vite om problemene før de blir store.',
+      s:b=>phone(`<span class="msg me"><span class="from">Du, mandag</span>${esc(b.innspill)}</span>
+        <span class="msg"><span class="from">${esc(b.leder)}, torsdag</span>${esc(b.svar)}</span>
+        <div class="chips"><span class="chip on">Gjennomføres</span><span class="chip">Svar etter 3 dager</span></div>
+        <div class="abtn">Takk!</div>`, 'Dine innspill')},
+    {t:'Alle ser det', who:()=>['U','Hele bedriften'],
+      h:()=>'Ukesbrevet: du sa, vi gjorde',
+      p:()=>`Hver fredag får alle et kort brev i bedriftens egen stil. Hva som skjer, hvorfor, hva som ikke endres, og hva som er gjort fordi noen sa fra. Lederen godkjenner før det sendes.`,
+      why:'De som aldri rekker opp hånda, ser at kollegene ble hørt. Det er der kulturen endres.',
+      s:b=>desk(`<div class="mail"><div class="sec"><h5>Det viktigste denne uka</h5><span>${esc(b.hvorfor)}. Lønn og antall timer endres ikke.</span></div>
+        <div class="sec"><h5>Du sa, vi gjorde</h5><span class="done"><b>✓</b><span>${esc(b.gjort)}</span></span><span class="done"><b>✓</b><span>Kantina holder åpent til nattskiftet har spist</span></span><span class="done"><b>–</b><span>Lønnsslipp på flere språk: ikke nå, kommer med nytt lønnssystem i 2027</span></span></div>
+        <div class="sec"><h5>Et spørsmål til deg</h5><span>Hva er det første du ville endret på ${esc(b.sted)}?</span></div></div>`, 'Ukesbrev uke 49')},
+    {t:'Ledelsen ser effekten', who:()=>['L','Ledelsen og styret'],
+      h:()=>'Effekten blir synlig',
+      p:()=>'Ledelsen og styret ser om løftene holdes: hvor mange som sier fra, hvor raskt de får svar, og om folk opplever at det nytter.',
+      why:'Medvirkning blir noe man kan måle og styre etter, ikke bare et ord i verdiene.',
+      s:()=>desk(`<div class="kpis"><div class="kpi"><div class="v">87 %</div><div class="l">svar innen 7 dager</div></div><div class="kpi"><div class="v">3,2</div><div class="l">innspill per 10 ansatte</div></div><div class="kpi"><div class="v">+0,9</div><div class="l">«det nytter å si fra» (1–5)</div></div></div>
+        <svg class="spark" viewBox="0 0 300 60" role="img" aria-label="Andel svar innen 7 dager steg fra 40 til 87 prosent over åtte uker">
+          <line x1="0" y1="59" x2="300" y2="59" stroke="#e1e7e9" stroke-width="1"/>
+          <path d="M0 38 L43 34 L86 30 L129 22 L171 18 L214 12 L257 9 L300 8 L300 60 L0 60 Z" fill="var(--brand-soft)"/>
+          <path d="M0 38 L43 34 L86 30 L129 22 L171 18 L214 12 L257 9 L300 8" fill="none" stroke="var(--brand)" stroke-width="2.5"/>
+          <circle cx="296" cy="8" r="4" fill="var(--brand)"/>
+        </svg>
+        <div class="row small"><span>Uke 1</span><span>Uke 8</span></div>
+        <span class="sample">Eksempeltall fra en tenkt pilot på åtte uker.</span>`, 'Oversikt for ledelsen')}
+  ];
+
+  function tegnSteg(){
+    $('#steps').innerHTML = STEG.map((x,i) => `<button type="button" data-i="${i}" ${i===steg?'aria-current="step"':''} class="${i<steg?'done':''}"><span class="n">${i<steg?'✓ ':''}Steg ${i+1}</span><span class="t">${x.t}</span></button>`).join('');
+  }
+  function vis(){
+    const b = BRANSJE[S.bransje] || BRANSJE.logistikk; const x = STEG[steg]; const [ini, hvem] = x.who(b);
+    tegnSteg();
+    $('#story').innerHTML = `<span class="who"><i>${esc(ini)}</i>${esc(hvem)}</span><h2>${esc(x.h(b))}</h2><p>${esc(x.p(b))}</p><p class="why">${esc(x.why)}</p>
+      <div class="nav"><button type="button" class="btn sec" id="prev" ${steg===0?'disabled':''}>Tilbake</button><button type="button" class="btn" id="next">${steg===STEG.length-1?'Start på nytt':'Neste steg'}</button><span class="small muted">${steg+1} av ${STEG.length}</span></div>`;
+    $('#screen').innerHTML = x.s(b);
+    $('#story').classList.remove('fade'); $('#screen').classList.remove('fade'); void $('#screen').offsetWidth;
+    $('#story').classList.add('fade'); $('#screen').classList.add('fade');
+    $('#prev').onclick = () => { if (steg>0){ steg--; vis(); } };
+    $('#next').onclick = () => { steg = steg===STEG.length-1 ? 0 : steg+1; vis(); };
+  }
+  $('#steps').addEventListener('click', e => { const b = e.target.closest('button'); if (b){ steg = +b.dataset.i; vis(); } });
+  addEventListener('keydown', e => { if (e.target.matches('input,select,textarea')) return; if (e.key==='ArrowRight' && steg<STEG.length-1){ steg++; vis(); } if (e.key==='ArrowLeft' && steg>0){ steg--; vis(); } });
+
+  // merkevarepanel
+  $('#b-navn').value = S.navn; $('#b-farge').value = S.farge; $('#b-font').value = S.font; $('#b-bransje').value = S.bransje;
+  $('#b-navn').addEventListener('input', e => { S.navn = e.target.value.trim(); tema(); vis(); });
+  $('#b-farge').addEventListener('input', e => { S.farge = e.target.value; tema(); vis(); });
+  $('#b-font').addEventListener('change', e => { S.font = e.target.value; tema(); vis(); });
+  $('#b-bransje').addEventListener('change', e => { S.bransje = e.target.value; tema(); vis(); });
+  $('#b-logo').addEventListener('change', e => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = () => { const img = new Image(); img.onload = () => {
+      const c = document.createElement('canvas'); const k = Math.min(1, 160/Math.max(img.width, img.height));
+      c.width = Math.round(img.width*k); c.height = Math.round(img.height*k); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      S.logo = c.toDataURL('image/png'); tema(); vis(); }; img.src = r.result; };
+    r.readAsDataURL(f);
+  });
+  if (P && P.font){ const o=document.createElement('option'); o.value='egen'; o.textContent=P.font; $('#b-font').prepend(o); }
+  $('#b-reset').addEventListener('click', () => { Object.assign(S, START);
+    $('#b-navn').value=''; $('#b-farge').value=S.farge; $('#b-font').value=S.font; $('#b-bransje').value=S.bransje; $('#b-logo').value=''; tema(); vis(); });
+
+  tema(); vis();
+})();
+</script>
+
+</body></html>
