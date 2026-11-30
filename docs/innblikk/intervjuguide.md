@@ -1,83 +1,148 @@
 # Innblikk: hypoteser og intervjuguide
 
-Semistrukturerte intervjuer. Samme temaer i alle intervjuer i en gruppe, men informanten svarer fritt.
-Spør om det som har skjedd, ikke om hva de kanskje vil gjøre. Løsningen nevnes ikke før helt til slutt.
+Arbeidsverktøyet er intervjusiden (Innblikk intervjuer). Denne filen er en kopi av innholdet. Strategien hypotesene tester, står i `docs/innblikk/strategi.md`.
 
-## Kjernen vi undersøker
+Metoden: spør om siste gang det skjedde, steg for steg. Kartlegg flyten (hvem, hva, verktøy, når, hvor det stopper). Be om å få se. La dem anslå kostnaden selv. Intervju gjerne både en leder og en ansatt i samme bedrift. Merk beviset: hendelse og tall (sterk), konkret hendelse (middels), mening (svak).
 
-Questback gjorde det billig å *spørre* de ansatte. Det nesten ingen gjør noe med, er det som skjer *etter*
-at de ansatte har sagt fra eller svart. Vi undersøker om dette hullet finnes, hvor vondt det er, og om noen
-allerede betaler for å tette det.
+## Det vi må finne ut
 
-## Hypoteser
+**V1. Stopper flyten fra gulvet til ledelsen?**
+- H1: Ansatte som sier fra, får sjelden vite hva som skjedde med det.
+- H4: Ledere vet ikke hvor lang tid det tar før ansatte får svar.
+- H12: Ledere savner en løpende oversikt over hva som skjer ute i felt.
 
-| ID | Hypotese | Styrkes av | Svekkes av |
-|---|---|---|---|
-| H1 | Ansatte som sier fra, får sjelden vite hva som skjedde med det. | Konkrete eksempler på innspill som forsvant | Rutiner der alle får svar, og ansatte bekrefter det |
-| H2 | Resultater fra medarbeiderundersøkelser fører sjelden til endringer de ansatte hører om. | «Vi fikk aldri vite hva som kom ut av den» | Tydelig oppfølging som ansatte kjenner til |
-| H3 | Ansatte ute i felt får viktig informasjon sent, eller via rykter. | Historier om at folk hørte det fra andre først | Felt får samme info samtidig som kontoret |
-| H4 | Ledere vet ikke hvor lang tid det tar før ansatte får svar. | «Det vet jeg faktisk ikke» | De måler det allerede |
-| H5 | Bedriften betaler allerede for dette i dag. | Konsulenter, intranett, undersøkelser, kommunikasjonsrådgiver | Ingen kostnad og ingen opplevd mangel |
-| H6 | Én person kan si ja uten lang prosess. | Daglig leder eller HR bestemmer selv | Konsern, innkjøpsprosess, IT må godkjenne |
-| H7 | Ledere er villige til å love svar innen en fast frist. | De tar det imot uten store forbehold | «Det har vi ikke tid til» |
-| H8 | Ansatte og tillitsvalgte er positive når det er ledelsen som måles, ikke de ansatte. | Tillit når ledelsen holdes ansvarlig | Frykt for overvåking uansett |
-| H9 | Problemet er størst der mange jobber ute i felt og bedriften er i endring. | Sterkere historier i disse bedriftene | Like sterkt på rene kontorarbeidsplasser |
-| H10 | Kunder spør regnskapsføreren om mer enn føringen, og byrået vil tjene på rådgivning. | Hyppige spørsmål, rådgivning de tar betalt for | Kundene vil bare ha føringen |
-| H11 | Når det ansatte vet ikke når ledelsen, koster det noe som kan måles: tid, feil, skader, kunder eller folk. | Konkrete hendelser med en kostnad de anslår selv | Ingen eksempler, eller kostnaden er ubetydelig |
-| H12 | Ledere savner en løpende oversikt over hva som skjer ute i felt. | De beskriver hva de skulle visst | «Jeg vet det jeg trenger» |
+**V2. Koster det noe som kan måles?**
+- H11: Når det ansatte vet ikke når ledelsen, koster det noe som kan måles: tid, feil, skader, kunder eller folk.
 
-Strategien hypotesene tester, står i `docs/innblikk/strategi.md`.
+**V3. Hvor svikter løsningene de har i dag?**
+- H2: Resultater fra medarbeiderundersøkelser fører sjelden til endringer de ansatte hører om.
+- H3: Ansatte ute i felt får viktig informasjon sent, eller via rykter.
 
-Etter hvert intervju: marker hver hypotese som **Støtter**, **Motsier** eller **Uklart**, og skriv ett sitat ordrett.
+**V4. Hvem kjøper, og hva utløser kjøpet?**
+- H5: Bedriften betaler allerede for dette i dag.
+- H6: Én person kan si ja uten lang prosess.
 
-## Guide: ledere (også varmt nettverk)
+**V5. Vil ledere svare, og vil ansatte stole på det?**
+- H7: Ledere er villige til å love svar innen en fast frist.
+- H8: Ansatte og tillitsvalgte er positive når det er ledelsen som måles, ikke de ansatte.
 
-1. **Rolle.** «Fortell litt om rollen din og hvordan en vanlig uke ser ut.» Oppfølging: Hvor mange jobber et annet sted enn på kontoret? (H9)
-2. **Endring.** «Fortell om sist det skjedde en større endring hos dere.» Oppfølging: Hvordan fikk de ansatte vite det? Hvem visste først? Hva skjedde etterpå? (H3, H9)
-3. **Når noen sier fra.** «Fortell om sist en ansatt kom med et forslag eller sa fra om et problem.» Oppfølging: Hvordan kom det til deg? Hva skjedde videre? Fikk personen vite det? Hvor lang tid tok det? Hvordan vet du det? (H1, H4)
-4. **Når det går galt.** «Fortell om en gang noe gikk galt som noen ute i felt visste om før ledelsen.» Oppfølging: Hva kostet det, i tid, penger, skader eller kunder? Når fikk dere vite det? (H11, H12)
-5. **Det dyreste.** «Hva er de dyreste utfordringene dere har med folk akkurat nå?» Oppfølging: Hva koster én oppsigelse dere, omtrent? (H11, H5)
-6. **Det du skulle visst.** «Hvis du hver uke kunne vite én ting om hva som skjer ute i felt, hva skulle det vært?» (H12)
-7. **Undersøkelser.** «Hvordan finner dere ut hva de ansatte mener?» Oppfølging: Når var sist? Hva skjedde med resultatene? Hvem så dem? Ble noe endret? (H2)
-8. **Verktøy og kostnad.** «Hva bruker dere i dag for å holde folk orientert og fange opp innspill?» Oppfølging: Hva koster det? Hva fungerer? Hva har dere sluttet med? Bruker dere rådgivere eller byråer? (H5)
-9. **Ansvar.** «Hvem har ansvaret for dette hos dere i dag?» Oppfølging: Hvem ville bestemt om dere skulle prøve noe nytt? (H6)
-10. **Helt til slutt.** «Hva tenker du om å love de ansatte svar innen en fast frist?» Oppfølging: Hva ville vært vanskelig? (H7)
+**V6. Hvem har problemet sterkest?**
+- H9: Problemet er størst der mange jobber ute i felt og bedriften er i endring.
 
-## Guide: ansatte, tillitsvalgte og verneombud
+**V7. Vil regnskapsførere selge det videre?**
+- H10: Kunder spør regnskapsføreren om mer enn føringen, og byrået vil tjene på rådgivning.
 
-1. **Rolle.** «Fortell om jobben din og hvor du jobber fra.» (H9)
-2. **Når du sier fra.** «Fortell om sist du eller en kollega sa fra om noe.» Oppfølging: Hva skjedde? Fikk dere svar? Hvordan opplevdes det? (H1)
-   **Før ledelsen visste.** «Fortell om en gang du visste om et problem før ledelsen gjorde det.» Oppfølging: Sa du fra? Hva kostet det? (H11, H1)
-3. **Endring.** «Hvordan fikk dere vite om den siste store endringen?» (H3)
-4. **Undersøkelser.** «Hva skjedde etter forrige medarbeiderundersøkelse?» (H2)
-5. **Tillit.** «Hva skal til for at du stoler på at det nytter å si fra?» Oppfølging: Hva gjør deg skeptisk? Hvem bør se hva? (H8)
-6. **Medvirkning.** «Hvem burde være med når ledelsen planlegger endringer?» (H8)
+## Guide: Ledere
 
-## Guide: regnskapsførere
+**L1 Flyten nedenfra.** «Ta meg gjennom det siste forslaget eller problemet en ansatt ute i felt meldte. Hva skjedde, steg for steg?»
+- Oppfølging: Hvem fikk vite det først? Hvilket verktøy? Hvor lang tid gikk det mellom hvert steg? Fikk personen svar? Kan du vise meg hvor saken ligger nå?
+- Finner ut: H1, H4, H9
+- Styrker hvis: Steg uten eier eller frist, personen fikk ikke svar, lederen vet ikke hvor lenge det tok
+- Svekker hvis: Tydelig eier, svar innen dager, og lederen kan vise det
 
-1. **Byrået.** «Fortell om byrået og kundene deres.» Oppfølging: Hvor mange kunder? Hvilke regnskapsprogram? (H10)
-2. **Spørsmålene.** «Hva spør kundene dere om utover føringen?» Oppfølging: Et eksempel? Hvor ofte? (H10)
-3. **Tallene.** «Hvordan viser dere tallene til kundene i dag?» Oppfølging: Hvem hos kunden ser dem? Får de ansatte vite noe? (H3, H10)
-4. **Rådgivning.** «Selger dere rådgivning i dag? Hvordan tar dere betalt?» (H5, H10)
-5. **Sidespor, ikke Innblikk.** «Når en kunde vil bytte regnskapsprogram, hvem gjør jobben?» Skriv svaret i et eget felt.
+**L2 Det som kom for sent.** «Fortell om sist du fikk vite om et problem fra felt for sent.»
+- Oppfølging: Hvem visste det før deg? Hvorfor nådde det deg ikke? Hva kostet det, omtrent, i tid, penger, skader eller kunder?
+- Finner ut: H11, H12
+- Styrker hvis: En konkret hendelse med en kostnad de anslår selv
+- Svekker hvis: De kommer ikke på noe, eller det kostet lite
 
-## Avslutning (alle)
+**L3 Flyten ovenfra.** «Ta meg gjennom den siste viktige beskjeden eller endringen dere ga de ansatte.»
+- Oppfølging: Hvilke kanaler brukte dere? Hvem ute i felt fikk det sist? Hvordan vet du at de forsto det?
+- Finner ut: H3
+- Styrker hvis: De ute i felt hørte det sist eller via rykter, og ingen sjekket om de forsto
+- Svekker hvis: Alle nås samme dag, og forståelsen sjekkes
 
-- «Er det noe jeg ikke har spurt om som du synes er viktig?»
-- «Hvem andre burde jeg snakke med?»
+**L4 Verktøyene.** «Hvilke verktøy og møter bruker dere i dag for å informere og fange opp innspill? Kan du vise meg?»
+- Oppfølging: Teams, intranett, avvikssystem, tavlemøter, undersøkelser? Hva koster de? Hvem ute i felt bruker dem?
+- Finner ut: H5, H3
+- Styrker hvis: De betaler for flere ting, men de ute i felt bruker dem lite
+- Svekker hvis: Ett verktøy som fungerer for alle
 
-## Spørreteknikk
+**L5 Undersøkelsen.** «Hva skjedde etter forrige medarbeiderundersøkelse, helt konkret?»
+- Oppfølging: Hvilke tiltak? Hvem fikk vite om dem? Hvordan fulgte dere opp?
+- Finner ut: H2
+- Styrker hvis: Tiltakene stoppet i ledergruppen, de ansatte hørte ikke mer
+- Svekker hvis: Tiltak med eier som de ansatte kjenner til
 
-| Ledende (unngå) | Åpent (bruk) |
-|---|---|
-| Er ikke det et problem at ansatte ikke får svar? | Hva skjedde etter at hun sa fra? |
-| Ville du brukt et verktøy som …? | Hva gjorde dere sist det skjedde? |
-| Hadde det vært bra om alle fikk svar innen en uke? | Hvordan får de som sier fra vite hva som skjer? |
-| Bruker dere Teams eller intranett? | Hva bruker dere i dag for å holde folk orientert? |
+**L6 Folk som slutter.** «Hvor mange har sluttet det siste året, og hva sa de var grunnen?»
+- Oppfølging: Hva koster én oppsigelse dere? Hvordan er sykefraværet?
+- Finner ut: H11
+- Styrker hvis: Noen sluttet fordi de ikke ble hørt, og de har en kostnad i hodet
+- Svekker hvis: Lav turnover, og grunnene har ingenting med å bli hørt å gjøre
 
-- Ett spørsmål om gangen. Vent tre sekunder etter svaret. Folk fyller stillheten.
-- Gjenta ordene deres: «Du sa at det forsvinner. Hva mener du med det?»
-- Be om siste gang det skjedde, ikke om hvordan det vanligvis er.
-- Skriv sitater ordrett, og skill det de sa fra det du tolker.
-- Etikk: si hva intervjuet brukes til, at det er frivillig og anonymt. Ikke ta opp uten samtykke. Ikke lagre navn sammen med notatene.
-- Metning: gir tre intervjuer på rad i samme gruppe ingenting nytt, gå videre til neste gruppe.
+**L7 Hvem bestemmer.** «Sist dere tok tak i kultur eller informasjon, hva skjedde rett før? Hvem drev det, og hvem bestemte?»
+- Oppfølging: Var det en hendelse som utløste det? Måtte noen andre godkjenne? Hvor lang tid tok det?
+- Finner ut: H5, H6
+- Styrker hvis: En konkret utløser og én person som bestemte
+- Svekker hvis: Ingen har prøvd noe, eller alt må opp i konsernet
+
+**L8 Helt til slutt.** «Hva ville skjedd hvis du lovet alle ansatte svar innen en uke?»
+- Oppfølging: Hva ville vært vanskelig? Hva skulle til?
+- Finner ut: H7
+- Styrker hvis: De ser det som mulig og ønskelig
+- Svekker hvis: «Det har vi ikke tid til»
+
+## Guide: Ansatte, tillitsvalgte og verneombud
+
+**A1 Når du sa fra.** «Ta meg gjennom sist du sa fra om noe på jobben. Hva skjedde, steg for steg?»
+- Oppfølging: Hvem sa du det til? Hvordan? Fikk du svar? Når? Hva gjorde du etterpå?
+- Finner ut: H1, H9
+- Styrker hvis: Ingen svar, eller svar etter lang tid
+- Svekker hvis: Raskt svar, og det skjedde noe
+
+**A2 Før ledelsen visste.** «Fortell om en gang du visste om et problem før ledelsen gjorde det.»
+- Oppfølging: Sa du fra? Hvorfor, eller hvorfor ikke? Hva kostet det?
+- Finner ut: H11, H1
+- Styrker hvis: Konkret hendelse, og de lot være å si fra fordi det ikke nytter
+- Svekker hvis: De sier alltid fra, og det blir fulgt opp
+
+**A3 Beskjeder.** «Hvordan fikk du vite om den siste store endringen? Hvem hørte du det fra først?»
+- Finner ut: H3
+- Styrker hvis: Fra kolleger eller rykter før ledelsen
+- Svekker hvis: Fra ledelsen først
+
+**A4 Undersøkelsen.** «Hva skjedde etter forrige medarbeiderundersøkelse?»
+- Finner ut: H2
+- Styrker hvis: Hørte ikke mer om den
+- Svekker hvis: Kjenner til konkrete tiltak
+
+**A5 Å slutte.** «Kjenner du noen som har sluttet fordi det ikke nyttet å si fra?»
+- Oppfølging: Hva skjedde?
+- Finner ut: H11
+- Styrker hvis: Konkrete eksempler
+- Svekker hvis: Ingen
+
+**A6 Tillit.** «Hva skal til for at du stoler på at det nytter å si fra? Hva ville gjort deg skeptisk?»
+- Oppfølging: Hvem bør se hva du skriver? Betyr det noe å kunne være anonym?
+- Finner ut: H8
+- Styrker hvis: Tillit når ledelsen holdes ansvarlig for å svare
+- Svekker hvis: Frykt for overvåking uansett
+
+## Guide: Regnskapsførere
+
+**R1 Etter rapporten.** «Ta meg gjennom hva som skjer når du har levert månedsrapporten til en kunde.»
+- Oppfølging: Hvem leser den? Spør de om noe? Får de ansatte noen gang vite om tallene?
+- Finner ut: H10, H3
+- Styrker hvis: Kunden spør, men ingen tar det videre til de ansatte
+- Svekker hvis: Kunden leser den ikke
+
+**R2 Spørsmålene.** «Fortell om sist en kunde spurte deg om noe utover føringen.»
+- Oppfølging: Hva gjaldt det? Hvor ofte skjer det? Tok dere betalt?
+- Finner ut: H10
+- Styrker hvis: Jevnlige spørsmål de gjerne vil ta betalt for
+- Svekker hvis: Sjelden, og de vil ikke
+
+**R3 Det du ser i tallene.** «Hva ser du i kundenes tall som handler om folk og drift, men som du ikke kan gjøre noe med?»
+- Oppfølging: Et eksempel? Hva sa du til kunden?
+- Finner ut: H10, H11
+- Styrker hvis: Konkrete eksempler som turnover eller sykefravær
+- Svekker hvis: Ingenting
+
+**R4 Rådgivning.** «Selger dere rådgivning i dag? Hvordan tar dere betalt?»
+- Finner ut: H5, H10
+- Styrker hvis: De selger og vil selge mer
+- Svekker hvis: De vil bare føre
+
+**Avslutning (alle).** «Er det noe jeg ikke har spurt om som du synes er viktig?» Oppfølging: Hvem andre burde jeg snakke med? Kan jeg snakke med en ansatt eller tillitsvalgt hos dere også?
+
+Regnskapsførere får også et sidespor, adskilt fra Innblikk: «Når en kunde vil bytte regnskapsprogram, hvem gjør jobben?»
