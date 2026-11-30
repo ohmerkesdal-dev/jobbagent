@@ -131,6 +131,39 @@ button.ghost{background:transparent;border:1px solid var(--line);color:var(--ink
 .spark{width:100%;height:60px;display:block}
 .sample{font-size:11px;color:#8a989d}
 
+/* arbeidsflyt */
+.modes{display:flex;gap:4px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.modes a{flex:none;padding:10px 14px;color:var(--muted);text-decoration:none;font-weight:600;border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.modes a[aria-current="page"]{color:var(--ink);border-color:var(--brand)}
+.flowwrap{display:flex;flex-direction:column;gap:18px}
+.scen{display:flex;gap:6px;flex-wrap:wrap}
+.scen button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:8px 14px;font-weight:600;cursor:pointer}
+.scen button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media (max-width:760px){.cols{grid-template-columns:1fr}}
+.lane{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.lane.with{border-color:var(--brand);box-shadow:inset 0 3px 0 var(--brand)}
+.lanehead{display:flex;flex-direction:column;gap:2px}
+.lanehead b{font-family:var(--f-display);font-size:18px;line-height:1.25}
+ol.flow{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
+ol.flow li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding-bottom:14px;position:relative}
+ol.flow li::before{content:"";position:absolute;left:13px;top:26px;bottom:0;width:2px;background:var(--line)}
+ol.flow li:last-child::before{display:none}
+ol.flow .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:700;background:var(--soft);color:var(--muted);border:1px solid var(--line)}
+.with ol.flow .n{background:var(--brand-soft);color:var(--ink);border-color:transparent}
+ol.flow .n.stopp{background:var(--surface);border:2px solid var(--bad);color:var(--bad)}
+ol.flow .n.tapt{background:var(--surface);border:2px dashed var(--bad);color:var(--bad)}
+ol.flow .n.ok{background:var(--brand);color:var(--brand-ink)}
+ol.flow .body{display:flex;flex-direction:column;gap:3px;min-width:0}
+ol.flow .who{font-size:12px;font-weight:700;color:var(--muted)}
+ol.flow .what{font-size:15px;line-height:1.45}
+ol.flow .meta{display:flex;gap:6px;flex-wrap:wrap}
+ol.flow .meta span{font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--muted)}
+ol.flow .meta span.bad{background:transparent;border:1px solid var(--bad);color:var(--bad)}
+.have{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.have div{display:flex;flex-direction:column;gap:4px;border-top:2px solid var(--brand);padding-top:10px}
+.have span{font-size:14px;color:var(--muted)}
+
 /* bunn */
 .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
 .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:8px;min-width:0}
@@ -146,8 +179,8 @@ button.ghost{background:transparent;border:1px solid var(--line);color:var(--ink
 <div class="wrap">
   <header class="top">
     <span class="eyebrow">Innblikk · demo</span>
-    <h1>Bli med på ett innspill</h1>
-    <p class="lead" id="leadtxt">Fra noen sier fra ute i felt, til hele bedriften ser hva som skjedde med det. Sju steg, på under to minutter.</p>
+    <h1>Slik endrer Innblikk arbeidsflyten</h1>
+    <p class="lead" id="leadtxt">Fire hverdagssituasjoner. Slik går de i dag, med verktøyene dere allerede har, og slik går de med Innblikk.</p>
   </header>
 
   <details class="brand" id="brand">
@@ -163,12 +196,38 @@ button.ghost{background:transparent;border:1px solid var(--line);color:var(--ink
     </div>
   </details>
 
+  <nav class="modes" aria-label="Visning">
+    <a href="#flyt">Arbeidsflyten, før og etter</a>
+    <a href="#historie">Ett innspill, steg for steg</a>
+  </nav>
+
+  <div id="v-flyt" class="flowwrap">
+    <div class="scen" id="scen" role="group" aria-label="Velg situasjon"></div>
+    <div class="cols">
+      <div class="lane today"><div class="lanehead"><span class="eyebrow">I dag</span><b id="r-idag"></b></div><ol class="flow" id="f-idag"></ol></div>
+      <div class="lane with"><div class="lanehead"><span class="eyebrow">Med Innblikk</span><b id="r-med"></b></div><ol class="flow" id="f-med"></ol></div>
+    </div>
+    <div class="card">
+      <b class="big">Innblikk erstatter ikke det dere har</b>
+      <p class="muted">Det kobler det sammen og sørger for at noen svarer.</p>
+      <div class="have">
+        <div><b>Teams, e-post og SMS</b><span>Innblikk bruker dem til å nå ut med fredagsbrevet og svarene.</span></div>
+        <div><b>Avvikssystemet</b><span>HMS-saker sendes dit som før. Innblikk tar resten: forslag, spørsmål og irritasjoner.</span></div>
+        <div><b>Tavlemøter og allmøter</b><span>Innblikk gir dem agendaen: det som venter, og det folk lurer på.</span></div>
+        <div><b>Medarbeiderundersøkelsen</b><span>Innblikk følger den opp, så de ansatte ser hva den førte til.</span></div>
+      </div>
+      <p class="sample">Koblingene til avvikssystemer og undersøkelsesverktøy er planlagt. Alle situasjoner og tall er eksempler.</p>
+    </div>
+  </div>
+
+  <div id="v-historie" class="flowwrap" hidden>
   <nav class="steps" id="steps" aria-label="Steg i historien"></nav>
 
   <section class="stage" aria-live="polite">
     <div class="story" id="story"></div>
     <div class="screen" id="screen"></div>
   </section>
+  </div>
 
   <div class="grid3">
     <div class="card"><span class="eyebrow">Løfte 1</span><b class="big">Svar innen 7 dager</b><p class="muted">Alle som sier fra, får svar. Fristen er synlig for lederen og for den som spurte.</p></div>
@@ -306,6 +365,82 @@ button.ghost{background:transparent;border:1px solid var(--line);color:var(--ink
         <span class="sample">Eksempeltall. I en pilot lages regnestykkene med bedriftens egne tall.</span>`, 'Styrerapport')}
   ];
 
+  const SCEN = [
+    {navn:'Noen ute i felt oppdager et problem', idag:b=>[
+      [b.rolle,'Nevner problemet for en kollega i pausen','Muntlig','Dag 1'],
+      [b.rolle,'Tar det opp med nærmeste leder når de møtes','Muntlig','Dag 3'],
+      ['Nærmeste leder','Sender det videre til '+b.leder.split(',')[0]+' i en chat','Teams eller SMS','Dag 4'],
+      [b.leder,'Meldingen drukner blant mange andre. Ingen eier, ingen frist','Teams','Dag 4 og utover','stopp'],
+      ['Kollegaene','Flere irriterer seg over det samme, men ingen sier fra igjen. «Det nytter ikke»','','Uke 2–8','tapt']],
+      idagR:'Ingen svar. Ledelsen vet ikke at det ble sagt, og kostnaden løper.',
+      med:b=>[
+      [b.rolle,'Skanner QR-koden og skriver det med egne ord','Mobil, 30 sekunder','Dag 1'],
+      [b.rolle,'Får kvittering: svar innen fredag','Mobil','Dag 1'],
+      ['Innblikk','Legger saken i mandagslisten til '+b.leder.split(',')[0]+'. Gjelder det HMS, går den også til avvikssystemet','Automatisk','Dag 1'],
+      ['Innblikk','To andre har meldt det samme. Ledelsen får et varsel','Automatisk','Dag 2'],
+      [b.leder,'Svarer på fem minutter: hva som skjer, og når','Lederens fem minutter','Dag 4'],
+      ['Alle','Ser det i fredagsbrevet under «Du sa, vi gjorde»','E-post, Teams eller SMS','Dag 5','ok']],
+      medR:'Svar på fire dager. Alle ser at det nyttet å si fra.'},
+    {navn:'Ledelsen innfører en endring', idag:b=>[
+      ['Ledergruppen','Bestemmer endringen: '+b.hvorfor.split(':')[0].toLowerCase(),'Møte','Uke 1'],
+      ['Ledergruppen','Sender e-post til avdelingslederne','E-post','Uke 1'],
+      ['Avdelingslederne','Noen tar det opp i morgenmøtet, andre glemmer det','Muntlig','Uke 2','stopp'],
+      ['De ute i felt','Hører det fra kolleger før de hører det fra ledelsen','Rykter','Uke 2','tapt'],
+      ['Tillitsvalgt','Får spørsmål hun ikke kan svare på','Muntlig','Uke 3'],
+      ['Ledelsen','Vet ikke hvem som har forstått hva','','','tapt']],
+      idagR:'Uro og rykter. Endringen møter motstand den ikke trengte.',
+      med:b=>[
+      ['Ledergruppen','Bestemmer endringen. Innblikk lager et utkast til hvorfor-forklaringen i lederens stil','Utkast','Uke 1'],
+      [b.leder,'Retter og godkjenner','5 minutter','Uke 1'],
+      ['Alle','Får forklaringen samme dag, på eget språk, også opplest','Mobil, e-post eller Teams','Uke 1'],
+      ['Alle','Svarer på ett spørsmål: «Forsto du hva som endres for deg?» 30 % svarer uklart','Forstått?','Uke 1'],
+      ['Innblikk','Sender en enklere forklaring og samler spørsmålene til allmøtet. Tillitsvalgt ser dem først','Automatisk','Uke 2'],
+      ['Nyansatte','Finner forklaringen i Hvorfor-arkivet','Arkiv','Senere','ok']],
+      medR:'Alle vet hvorfor, samme dag. Ledelsen vet hvem som ikke har forstått.'},
+    {navn:'En kunde klager', idag:b=>[
+      ['Kunden','Klager til kundeservice','E-post','Uke 1'],
+      ['Kundeservice','Løser akkurat denne saken','Kundesystemet','Uke 1'],
+      ['De ute i felt','Har snakket om årsaken i månedsvis, men det har aldri nådd noen','Muntlig','I lang tid','tapt'],
+      ['Kunden','Klager igjen, og vurderer å bytte leverandør','E-post','Uke 6','stopp']],
+      idagR:'Symptomet fikses. Årsaken blir.',
+      med:b=>[
+      ['Kundeservice','Registrerer klagen som et innspill med tema Kunde','Innblikk','Uke 1'],
+      ['Innblikk','Viser at fire ute i felt har meldt samme årsak','Automatisk','Uke 1'],
+      [b.leder,'Gir saken én eier og en frist','Lederens fem minutter','Uke 1'],
+      ['Eieren','Retter årsaken. Kundeservice kan fortelle kunden hva som er gjort','','Uke 2'],
+      ['De som meldte det','Ser at det ble tatt på alvor','Fredagsbrevet','Uke 2','ok']],
+      medR:'Årsaken rettes, og kunden blir.'},
+    {navn:'Medarbeiderundersøkelsen', idag:b=>[
+      ['Alle','Svarer på undersøkelsen','Undersøkelsesverktøy','Mars'],
+      ['Ledergruppen','Får resultatene presentert','Presentasjon','Mai'],
+      ['Ledergruppen','Lager en handlingsplan','Dokument','Juni'],
+      ['De ansatte','Hører ikke mer om den','','Resten av året','stopp'],
+      ['De ansatte','Neste år svarer færre','','Neste mars','tapt']],
+      idagR:'Folk svarer, men ser aldri hva det førte til.',
+      med:b=>[
+      ['Alle','Svarer på undersøkelsen som før','Verktøyet dere bruker','Mars'],
+      ['Ledergruppen','Gjør de tre viktigste tiltakene til saker med eier og frist','Innblikk','Mai'],
+      ['Alle','Ser status hver måned i fredagsbrevet','Fredagsbrevet','Hver måned'],
+      ['Alle','Svarer på en kort puls om tiltakene virker','Puls','Høsten'],
+      ['De ansatte','Neste år svarer flere, fordi de så hva som skjedde','','Neste mars','ok']],
+      medR:'Undersøkelsen blir starten, ikke slutten.'}
+  ];
+  let scen = 0;
+  function flyt(){
+    const b = BRANSJE[S.bransje] || BRANSJE.logistikk; const x = SCEN[scen];
+    $('#scen').innerHTML = SCEN.map((y,i) => `<button type="button" data-s="${i}" aria-pressed="${i===scen}">${esc(y.navn)}</button>`).join('');
+    const li = (rows) => rows.map(([hvem,hva,kanal,tid,f],i) => `<li><span class="n ${f||''}">${f==='stopp'?'!':f==='tapt'?'×':f==='ok'?'✓':i+1}</span><span class="body"><span class="who">${esc(hvem)}</span><span class="what">${esc(hva)}</span><span class="meta">${kanal?`<span>${esc(kanal)}</span>`:''}${tid?`<span>${esc(tid)}</span>`:''}${f==='stopp'?'<span class="bad">Stopper her</span>':''}${f==='tapt'?'<span class="bad">Går tapt</span>':''}</span></span></li>`).join('');
+    $('#f-idag').innerHTML = li(x.idag(b)); $('#f-med').innerHTML = li(x.med(b));
+    $('#r-idag').textContent = x.idagR; $('#r-med').textContent = x.medR;
+  }
+  $('#scen').addEventListener('click', e => { const b = e.target.closest('button'); if (b){ scen = +b.dataset.s; flyt(); } });
+  function modus(){
+    const m = location.hash === '#historie' ? 'historie' : 'flyt';
+    $('#v-flyt').hidden = m !== 'flyt'; $('#v-historie').hidden = m !== 'historie';
+    document.querySelectorAll('.modes a').forEach(a => a.getAttribute('href') === '#'+m ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
+  }
+  addEventListener('hashchange', modus);
+
   function tegnSteg(){
     $('#steps').innerHTML = STEG.map((x,i) => `<button type="button" data-i="${i}" ${i===steg?'aria-current="step"':''} class="${i<steg?'done':''}"><span class="n">${i<steg?'✓ ':''}Steg ${i+1}</span><span class="t">${x.t}</span></button>`).join('');
   }
@@ -315,6 +450,7 @@ button.ghost{background:transparent;border:1px solid var(--line);color:var(--ink
     $('#story').innerHTML = `<span class="who"><i>${esc(ini)}</i>${esc(hvem)}</span><h2>${esc(x.h(b))}</h2><p>${esc(x.p(b))}</p><p class="why">${esc(x.why)}</p>
       <div class="nav"><button type="button" class="btn sec" id="prev" ${steg===0?'disabled':''}>Tilbake</button><button type="button" class="btn" id="next">${steg===STEG.length-1?'Start på nytt':'Neste steg'}</button><span class="small muted">${steg+1} av ${STEG.length}</span></div>`;
     $('#screen').innerHTML = x.s(b);
+    if (typeof flyt === 'function' && document.getElementById('scen')) flyt();
     $('#story').classList.remove('fade'); $('#screen').classList.remove('fade'); void $('#screen').offsetWidth;
     $('#story').classList.add('fade'); $('#screen').classList.add('fade');
     $('#prev').onclick = () => { if (steg>0){ steg--; vis(); } };
@@ -342,7 +478,7 @@ button.ghost{background:transparent;border:1px solid var(--line);color:var(--ink
   $('#b-reset').addEventListener('click', () => { Object.assign(S, START);
     $('#b-navn').value=''; $('#b-farge').value=S.farge; $('#b-font').value=S.font; $('#b-bransje').value=S.bransje; $('#b-logo').value=''; tema(); vis(); });
 
-  tema(); vis();
+  tema(); vis(); flyt(); modus();
 })();
 </script>
 
