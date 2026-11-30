@@ -27,6 +27,7 @@ TOPP = Alignment(vertical="top", wrap_text=True)
 GRUPPER = [
     "Regnskapsførere",
     "Ledere 50–250 ansatte",
+    "Større bedrifter 251–600 ansatte",
     "Håndverkere 15–49 ansatte",
     "Markedsførings- og reklamebyråer",
     "Kommunikasjons- og PR-byråer",

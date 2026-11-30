@@ -59,15 +59,17 @@ if (bareTest) {
 }
 
 const alle = [];
+const sett = new Set();
+const flere = Math.max(1, Number(valg("flere", "1")) || 1);
 console.log(`Region: ${regioner.join(", ")}${ekskluder.length ? ` · ekskluderer: ${ekskluder.join(", ")}` : ""}\n`);
 for (const g of GRUPPER) {
-  const sett = new Map();
+  const funnet = new Map();
   for (const kode of g.koder) {
     const { enheter, totalt } = await hentKode(kode, g);
     const utenfor = enheter.filter((e) => typeof e.antallAnsatte === "number" && (e.antallAnsatte < g.minAnsatte || e.antallAnsatte > g.maksAnsatte)).length;
     const feilKode = enheter.filter((e) => !String(e.naeringskode1?.kode ?? "").startsWith(kode)).length;
     const treff = enheter.filter((e) => passer(e, g, regioner, ekskluder));
-    for (const e of treff) sett.set(e.organisasjonsnummer, e);
+    for (const e of treff) funnet.set(e.organisasjonsnummer, e);
     const merknad = [
       enheter.length === 0 && "ingen treff: sjekk næringskoden",
       enheter.length < totalt && `hentet bare ${enheter.length} av ${totalt}`,
@@ -76,8 +78,9 @@ for (const g of GRUPPER) {
     ].filter(Boolean);
     console.log(`  ${g.navn} · ${kode}: ${treff.length} passer${merknad.length ? `  (${merknad.join("; ")})` : ""}`);
   }
-  const kandidater = [...sett.values()].map((e) => tilRad(e, g, null));
-  const valgt = velg(kandidater, g.maks);
+  const kandidater = [...funnet.values()].filter((e) => !sett.has(e.organisasjonsnummer)).map((e) => tilRad(e, g, null));
+  const valgt = velg(kandidater, Math.round(g.maks * flere));
+  for (const r of valgt) sett.add(r.orgnr);
   for (const r of valgt) {
     const roller = await json(`${BASE}/enheter/${r.orgnr}/roller`).catch(() => null);
     r.dagligLeder = finnRolle(roller, "DAGL") ?? "";
