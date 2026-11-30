@@ -53,7 +53,7 @@ Metoden: spør om siste gang det skjedde, steg for steg. Kartlegg flyten (hvem, 
 - Svekker hvis: Avdelingene deler jevnlig med hverandre
 
 **L4 Kanalene og kostnaden.** «Hvilke kanaler bruker dere for intern informasjon i dag, og hva brukes egentlig? Kan du vise meg?»
-- Oppfølging: Teams, intranett, e-post, oppslag, allmøter? Hva koster de? Hva leser de som ikke sitter på kontoret?
+- Oppfølging: Teams, intranett, e-post, oppslag, allmøter? Hva koster de? Hva leser de som ikke sitter på kontoret? Har dere vurdert et intranett eller en ansattapp, og hvorfor eller hvorfor ikke?
 - Finner ut: H3, H4, H6
 - Styrker hvis: Mange kanaler, lite lesing, og de betaler for dem
 - Svekker hvis: Én kanal som alle leser

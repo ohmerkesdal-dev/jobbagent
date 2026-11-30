@@ -179,8 +179,8 @@ ol.flow .meta span.bad{background:transparent;border:1px solid var(--bad);color:
 <div class="wrap">
   <header class="top">
     <span class="eyebrow">Innblikk · demo</span>
-    <h1>Slik endrer Innblikk arbeidsflyten</h1>
-    <p class="lead" id="leadtxt">Fire hverdagssituasjoner. Slik går de i dag, med verktøyene dere allerede har, og slik går de med Innblikk.</p>
+    <h1>Bedriftens interne avis</h1>
+    <p class="lead" id="leadtxt">Intern kommunikasjon for bedrifter med folk ute i felt. En kort notis til alle ansatte, hver uke eller oftere når mye skjer. Tallene forklares automatisk, avdelingene bidrar, og lederen bestemmer hva som deles. Fast pris per bedrift, ingen app.</p>
   </header>
 
   <details class="brand" id="brand">
@@ -198,7 +198,7 @@ ol.flow .meta span.bad{background:transparent;border:1px solid var(--bad);color:
 
   <nav class="modes" aria-label="Visning">
     <a href="#flyt">Arbeidsflyten, før og etter</a>
-    <a href="#historie">Ett innspill, steg for steg</a>
+    <a href="#historie">Slik lages notisen</a>
   </nav>
 
   <div id="v-flyt" class="flowwrap">
@@ -209,14 +209,14 @@ ol.flow .meta span.bad{background:transparent;border:1px solid var(--bad);color:
     </div>
     <div class="card">
       <b class="big">Innblikk erstatter ikke det dere har</b>
-      <p class="muted">Det kobler det sammen og sørger for at noen svarer.</p>
+      <p class="muted">Det lager innholdet og bruker kanalene dere allerede har.</p>
       <div class="have">
-        <div><b>Teams, e-post og SMS</b><span>Innblikk bruker dem til å nå ut med fredagsbrevet og svarene.</span></div>
-        <div><b>Avvikssystemet</b><span>HMS-saker sendes dit som før. Innblikk tar resten: forslag, spørsmål og irritasjoner.</span></div>
-        <div><b>Tavlemøter og allmøter</b><span>Innblikk gir dem agendaen: det som venter, og det folk lurer på.</span></div>
-        <div><b>Medarbeiderundersøkelsen</b><span>Innblikk følger den opp, så de ansatte ser hva den førte til.</span></div>
+        <div><b>E-post, SMS og Teams</b><span>Notisen kommer dit. Ingen ny app å laste ned.</span></div>
+        <div><b>Regnskapssystemet</b><span>Tallene hentes derfra via SAF-T, som alle norske systemer kan levere.</span></div>
+        <div><b>Intranett eller ansattapp</b><span>Har dere en, kan notisen publiseres der også.</span></div>
+        <div><b>Allmøter</b><span>Spørsmålene fra notisen blir agendaen.</span></div>
       </div>
-      <p class="sample">Koblingene til avvikssystemer og undersøkelsesverktøy er planlagt. Alle situasjoner og tall er eksempler.</p>
+      <p class="sample">Alle situasjoner, navn og tall er eksempler.</p>
     </div>
   </div>
 
@@ -230,20 +230,21 @@ ol.flow .meta span.bad{background:transparent;border:1px solid var(--bad);color:
   </div>
 
   <div class="grid3">
-    <div class="card"><span class="eyebrow">Løfte 1</span><b class="big">Svar innen 7 dager</b><p class="muted">Alle som sier fra, får svar. Fristen er synlig for lederen og for den som spurte.</p></div>
-    <div class="card"><span class="eyebrow">Løfte 2</span><b class="big">Nei med begrunnelse</b><p class="muted">Et nei er et svar. Ingen innspill blir liggende i en skuff.</p></div>
-    <div class="card"><span class="eyebrow">Løfte 3</span><b class="big">Du sa, vi gjorde</b><p class="muted">Hver uke ser alle hva som er endret fordi noen sa fra.</p></div>
+    <div class="card"><span class="eyebrow">Innblikk gjør det tunge</span><b class="big">Tallene forklart</b><p class="muted">Regnskapet blir til korte kort alle forstår, sjekket mot kilden. Ingen må samle innholdet.</p></div>
+    <div class="card"><span class="eyebrow">Mennesker deler</span><b class="big">Stemmen er deres</b><p class="muted">Lederen og avdelingslederne skriver med egne ord. Lederen velger hva som deles, og hvor ofte.</p></div>
+    <div class="card"><span class="eyebrow">Enkelt å si ja til</span><b class="big">Fast pris, ingen app</b><p class="muted">Betal per bedrift, ikke per ansatt. Notisen kommer på e-post, SMS eller Teams.</p></div>
   </div>
   <div class="card">
     <b class="big">Det Innblikk erstatter</b>
     <div class="vs">
-      <span><s>Forslagskassen ingen tømmer</s> → innspill med eier og frist</span>
-      <span><s>Teams-tråder de ute i felt aldri leser</s> → ett kort brev hver fredag, også på telefon og opplest</span>
-      <span><s>Medarbeiderundersøkelsen én gang i året</s> → en puls som viser om folk forsto beskjeden</span>
-      <span><s>Ryktene på pauserommet</s> → hvorfor-forklaringen før endringen kommer</span>
+      <span><s>Månedsrapporten som blir i ledergruppen</s> → tallkort alle forstår</span>
+      <span><s>Teams-tråder de ute i felt aldri leser</s> → én kort notis der de allerede er</span>
+      <span><s>Timer med nyhetsbrev og lysbilder</s> → et kvarter i uka</span>
+      <span><s>Avdelinger som ikke vet om hverandre</s> → to setninger fra hver avdeling</span>
+      <span><s>Ryktene</s> → hvorfor-forklaringen før endringen kommer</span>
     </div>
   </div>
-  <p class="small muted">Alle navn, innspill og tall i demoen er eksempler.</p>
+  <p class="small muted">Alle navn og tall i demoen er eksempler.</p>
 </div>
 
 <script>
@@ -253,26 +254,10 @@ ol.flow .meta span.bad{background:transparent;border:1px solid var(--bad);color:
   const store = {get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 
   const BRANSJE = {
-    logistikk: {sted:'lageret', rolle:'Truckfører', navn:'Leif', leder:'Kari, driftssjef',
-      innspill:'Truckene står i kø ved port 3 hver morgen mellom 07 og 08. Vi mister nesten en halvtime.',
-      tema:'Drift', svar:'Vi flytter to avganger til port 5 fra uke 49. Takk for at du sa fra, Leif.',
-      gjort:'Kø ved port 3 → to avganger flyttet til port 5', hvorfor:'Ny turnus fra januar: hvorfor vi går fra tre til to vaktlag',
-      gevinst:['12 sjåfører × 25 min × 5 dager','25 timer i uka'], varsel:['Utstyr','5 innspill om skannere som faller ut, fra to lagre de siste 14 dagene'], risiko:'Glatt rampe ved port 2 meldt to ganger', kunde:'Feil leveringsvindu hos en storkunde rettet før klage'},
-    beredskap: {sted:'basen', rolle:'Tekniker', navn:'Ingrid', leder:'Morten, baseleder',
-      innspill:'Sjekklisten for utstyr er ulik mellom vaktlagene. Det gjør overleveringen tregere enn den trenger å være.',
-      tema:'Rutiner', svar:'Vi lager én felles sjekkliste for alle vaktlag. Den gjelder fra 15. desember. Takk, Ingrid.',
-      gjort:'Ulike sjekklister → én felles sjekkliste for alle vaktlag', hvorfor:'Nytt vaktsystem: hvorfor overleveringen flyttes til kl. 07',
-      gevinst:['10 min kortere overlevering × 3 skift × 7 dager','3,5 timer i uka per base'], varsel:['Utstyr','4 innspill om lading av utstyr fra to baser de siste 14 dagene'], risiko:'Mangelfull merking av oksygenlager meldt fra én base', kunde:'Uklar beskjed til samarbeidende sykehus rettet samme uke'},
-    bygg: {sted:'byggeplassen', rolle:'Tømrer', navn:'Ahmed', leder:'Lise, prosjektleder',
-      innspill:'Materialene leveres til feil ende av tomta. Vi bærer i en time hver gang det kommer en levering.',
-      tema:'Logistikk', svar:'Vi har merket leveringssone ved port B og gitt leverandøren nytt kart. Takk, Ahmed.',
-      gjort:'Levering til feil ende → merket leveringssone ved port B', hvorfor:'Nytt prosjektverktøy: hvorfor vi bytter fra papirtimelister',
-      gevinst:['4 tømrere × 1 time × 3 leveranser','12 timer i uka'], varsel:['HMS','3 innspill om stillaset ved blokk C den siste uka'], risiko:'Manglende rekkverk i trappesjakt meldt og sikret', kunde:'Byggherre fikk varsel om forsinkelse to uker tidligere'},
-    handel: {sted:'butikken', rolle:'Butikkmedarbeider', navn:'Sara', leder:'Jonas, regionleder',
-      innspill:'Kundene spør om varer vi har på lager i nettbutikken, men vi ser ikke beholdningen der.',
-      tema:'Kunde', svar:'Fra uke 50 ser alle butikker nettbutikkens lager i kassesystemet. Takk, Sara.',
-      gjort:'Ser ikke nettlageret → lagerstatus i kassen fra uke 50', hvorfor:'Ny åpningstid i desember: hvorfor vi holder åpent søndager',
-      gevinst:['Kunder som ellers gikk tomhendt ut','salg som ikke går tapt'], varsel:['Kunde','6 innspill om retur av nettbestillinger i butikk de siste 14 dagene'], risiko:'Tunge løft ved varemottak meldt fra tre butikker', kunde:'Feil pris på hylle rettet før kampanjestart'}
+    logistikk: {firma:'Fjordlink Logistikk', sted:'lageret', leder:'Kari, daglig leder', avdA:'Lageret', avdB:'Salg', nytt:'en stor levering i uke 50', avdTekst:'Den nye trucken kom på plass tirsdag. Køen ved port 3 om morgenen er borte.', avdBTekst:'To nye kunder i vest. Vi trenger ekstra hender til en stor levering i uke 50.', hvorfor:'Oktober ble en god måned, takket være dere. Nå går vi inn i den travleste perioden i året, og da er det ekstra viktig at vi hjelper hverandre på tvers.', oms:'8,4 millioner kroner', omsE:'Opp 6 % fra i fjor', res:'620 000 kroner', resF:'Av hver hundrelapp vi tok inn, satt vi igjen med omtrent 7 etter alle driftskostnader.', lonn:'3,9 millioner kroner', lonnF:'Lønn og sosiale kostnader utgjorde 46 % av omsetningen. Det er det vi bruker på folkene våre.'},
+    beredskap: {firma:'Nordlys Beredskap', sted:'basen', leder:'Morten, daglig leder', avdA:'Basene', avdB:'Administrasjonen', nytt:'nye vaktordninger fra januar', avdTekst:'Ny felles sjekkliste for utstyr er tatt i bruk på alle baser. Overleveringen går raskere.', avdBTekst:'Vi har fått på plass avtalen om nye vaktordninger fra januar. Mer informasjon kommer neste uke.', hvorfor:'Vi har hatt et travelt halvår med flere oppdrag enn noen gang. Takk for innsatsen. Fra januar endrer vi vaktordningen, og jeg vil at alle skal vite hvorfor før det skjer.', oms:'12,6 millioner kroner', omsE:'Opp 9 % fra i fjor', res:'880 000 kroner', resF:'Av hver hundrelapp vi tok inn, satt vi igjen med omtrent 7 etter alle driftskostnader.', lonn:'7,1 millioner kroner', lonnF:'Lønn og sosiale kostnader utgjorde 56 % av omsetningen. Det er det vi bruker på folkene våre.'},
+    bygg: {firma:'Berg Bygg', sted:'byggeplassen', leder:'Lise, daglig leder', avdA:'Byggeplassen', avdB:'Prosjektledelsen', nytt:'et nytt prosjekt som starter i februar', avdTekst:'Råbygget på blokk C ble ferdig en uke før plan. Takk til alle på laget.', avdBTekst:'Vi har vunnet anbudet på skolen i Vik. Prosjektet starter i februar og gir arbeid ut året.', hvorfor:'Vi har mye å gjøre, og vi har vunnet et stort prosjekt. Det betyr at vi må planlegge bemanningen nå, og at alle må vite hva som kommer.', oms:'15,2 millioner kroner', omsE:'Opp 4 % fra i fjor', res:'910 000 kroner', resF:'Av hver hundrelapp vi tok inn, satt vi igjen med omtrent 6 etter alle driftskostnader.', lonn:'6,4 millioner kroner', lonnF:'Lønn og sosiale kostnader utgjorde 42 % av omsetningen. Det er det vi bruker på folkene våre.'},
+    handel: {firma:'Kvist Interiør', sted:'butikken', leder:'Jonas, daglig leder', avdA:'Butikkene', avdB:'Innkjøp', nytt:'en stor kampanje i uke 50', avdTekst:'Ny lagerstatus i kassen gjør at vi kan si til kundene om varen finnes på nett.', avdBTekst:'Kampanjen i uke 50 er klar. Vi har fått inn ekstra av de tre mest solgte varene.', hvorfor:'Desember avgjør året for oss. Vi har gode tall så langt, og nå gjelder det å stå sammen gjennom kampanjen.', oms:'9,8 millioner kroner', omsE:'Opp 3 % fra i fjor', res:'540 000 kroner', resF:'Av hver hundrelapp vi tok inn, satt vi igjen med omtrent 6 etter alle driftskostnader.', lonn:'2,9 millioner kroner', lonnF:'Lønn og sosiale kostnader utgjorde 30 % av omsetningen. Det er det vi bruker på folkene våre.'}
   };
   const FONT = {public:'"Public Sans","Segoe UI",system-ui,sans-serif', nunito:'"Nunito","Segoe UI",system-ui,sans-serif', merri:'"Merriweather",Georgia,serif'};
 
@@ -298,7 +283,7 @@ ol.flow .meta span.bad{background:transparent;border:1px solid var(--bad);color:
     $('#brandsum').textContent = S.navn ? `Vist som ${S.navn}` : 'Vis demoen i en bedrifts design';
     if (!P) store.set('ib-demo', S);
   }
-  const firma = () => S.navn || 'Fjordlink Logistikk';
+  const firma = () => S.navn || (BRANSJE[S.bransje] || BRANSJE.logistikk).firma;
   const init = () => firma().split(/\s+/).map(w => w[0]).join('').slice(0,2).toUpperCase();
   const logo = () => (S.logo && /^(https:\/\/|data:image\/)/.test(S.logo)) ? `<img src="${esc(S.logo)}" alt="">` : esc(init());
   const appbar = (under) => `<div class="appbar"><span class="logo">${logo()}</span><span><b>${esc(firma())}</b><small>${esc(under)}</small></span></div>`;
@@ -306,124 +291,106 @@ ol.flow .meta span.bad{background:transparent;border:1px solid var(--bad);color:
   const desk = (inner, under) => `<div class="desk"><div class="bar"><i></i><i></i><i></i></div>${appbar(under)}<div class="body">${inner}</div><div class="foot">Drevet av Innblikk</div></div>`;
 
   const STEG = [
-    {t:'Sier fra', who:b=>[b.navn[0], `${b.navn}, ${b.rolle.toLowerCase()} på ${b.sted}`],
-      h:b=>`${b.navn} skanner QR-koden på pauserommet`,
-      p:b=>`Ingen app å laste ned og ingen innlogging. ${b.navn} skriver med egne ord, velger språk og kan være anonym.`,
-      why:'De som jobber ute i felt, sier sjelden fra i et Teams-møte. Her tar det 30 sekunder.',
-      s:b=>phone(`<h4>Si fra</h4><div class="ta">${esc(b.innspill)}</div>
-        <div class="chips"><span class="chip on">Norsk</span><span class="chip">English</span><span class="chip">Polski</span></div>
-        <div class="row"><span>Send anonymt</span><span class="tog" aria-hidden="true"></span></div>
-        <div class="abtn">Send</div>`, 'Si fra')},
-    {t:'Får kvittering', who:b=>[b.navn[0], b.navn],
-      h:()=>'Kvittering med en frist',
-      p:b=>`${b.navn} får beskjed med en gang: innspillet er mottatt, og svaret kommer innen 7 dager. Fristen er et løfte fra ledelsen.`,
-      why:'Det er ikke stillheten før svaret folk husker. Det er om de fikk svar.',
-      s:b=>phone(`<div class="receipt"><div class="check" aria-hidden="true">✓</div><h4>Takk, vi har fått det</h4><p>Du får svar senest <b>fredag 11. desember</b>.</p>
-        <div class="timeline"><div><span class="dot on"></span><span>Mottatt i dag kl. 07.42</span></div><div><span class="dot on"></span><span>Sendt til ${esc(b.leder)}</span></div><div><span class="dot"></span><span>Svar</span></div><div><span class="dot"></span><span>Med i ukesbrevet</span></div></div></div>`, 'Kvittering')},
-    {t:'Lederen svarer', who:b=>[b.leder[0], b.leder],
-      h:()=>'Lederens fem minutter hver mandag',
-      p:b=>`${b.leder.split(',')[0]} ser alt som venter, sortert etter frist. Innblikk foreslår et svar. Lederen velger ja, vurderes eller nei med begrunnelse, og trykker send.`,
-      why:'Ingen nye møter. Fem minutter i uka, og ingen innspill blir glemt.',
-      s:b=>desk(`<div class="row"><b>Venter på deg</b><span class="tag due">2 med frist denne uka</span></div>
-        <div class="item hot"><div class="row"><b>${esc(b.tema)}</b><span class="tag due">Frist fre. 11.12</span></div><span>${esc(b.innspill)}</span>
-        <div class="opts"><span class="on">Vi gjør det</span><span>Vurderes</span><span>Ikke nå</span></div>
-        <div class="ta" style="min-height:0">${esc(b.svar)}</div></div>
-        <div class="item"><div class="row"><span>Hvem eier saken om parkering?</span><span class="tag">Uten eier</span></div></div>
-        <div><div class="row small"><span>Lederens fem minutter</span><span>3 av 4 gjort</span></div><div class="prog"><i style="width:75%"></i></div></div>`, 'Lederens fem minutter')},
-    {t:'Får svar', who:b=>[b.navn[0], b.navn],
-      h:()=>'Svaret kommer på telefonen',
-      p:b=>`Tre dager etter at ${b.navn} sa fra, kommer svaret. Med navn på den som har ansvaret og når det skjer.`,
-      why:'Når folk ser at det nytter å si fra, sier flere fra. Da får ledelsen vite om problemene før de blir store.',
-      s:b=>phone(`<span class="msg me"><span class="from">Du, mandag</span>${esc(b.innspill)}</span>
-        <span class="msg"><span class="from">${esc(b.leder)}, torsdag</span>${esc(b.svar)}</span>
-        <div class="chips"><span class="chip on">Gjennomføres</span><span class="chip">Svar etter 3 dager</span></div>
-        <div class="abtn">Takk!</div>`, 'Dine innspill')},
-    {t:'Alle ser det', who:()=>['U','Hele bedriften'],
-      h:()=>'Ukesbrevet: du sa, vi gjorde',
-      p:()=>`Hver fredag får alle et kort brev i bedriftens egen stil. Hva som skjer, hvorfor, hva som ikke endres, og hva som er gjort fordi noen sa fra. Lederen godkjenner før det sendes.`,
-      why:'De som aldri rekker opp hånda, ser at kollegene ble hørt. Det er der kulturen endres.',
-      s:b=>desk(`<div class="mail"><div class="sec"><h5>Det viktigste denne uka</h5><span>${esc(b.hvorfor)}. Lønn og antall timer endres ikke.</span></div>
-        <div class="sec"><h5>Du sa, vi gjorde</h5><span class="done"><b>✓</b><span>${esc(b.gjort)}</span></span><span class="done"><b>✓</b><span>Kantina holder åpent til nattskiftet har spist</span></span><span class="done"><b>–</b><span>Lønnsslipp på flere språk: ikke nå, kommer med nytt lønnssystem i 2027</span></span></div>
-        <div class="sec"><h5>Et spørsmål til deg</h5><span>Hva er det første du ville endret på ${esc(b.sted)}?</span></div></div>`, 'Ukesbrev uke 49')},
-    {t:'Tidlig varsel', who:()=>['L','Ledelsen'],
-      h:()=>'Ledelsen ser mønstrene før de blir problemer',
-      p:()=>'Innblikk samler innspillene i temaer. Når flere sier det samme fra ulike steder, får ledelsen et varsel. Før det blir en skade, en tapt kunde eller en oppsigelse.',
-      why:'Dette har nesten ingen ledere i dag: en ukentlig oversikt over hva som skjer ute i felt, med folks egne ord.',
-      s:b=>desk(`<div class="item hot"><div class="row"><b>Varsel: ${esc(b.varsel[0])}</b><span class="tag due">Øker</span></div><span>${esc(b.varsel[1])}.</span><div class="opts"><span class="on">Gi en eier</span><span>Ta opp på allmøtet</span><span>Følg med</span></div></div>
-        <div class="row"><b>Temaer denne måneden</b><span class="small">innspill</span></div>
-        ${[[b.varsel[0],9,90],['Rutiner',6,60],[b.tema,4,40],['Arbeidsmiljø',3,30]].map(([t,n,w]) => `<div><div class="row small"><span>${esc(t)}</span><span>${n}</span></div><div class="prog"><i style="width:${w}%"></i></div></div>`).join('')}
-        <span class="sample">Eksempeldata.</span>`, 'Oversikt for ledelsen')},
-    {t:'Hva det er verdt', who:()=>['S','Ledelsen og styret'],
-      h:()=>'Verdien blir synlig',
-      p:()=>'Hver endring får et enkelt regnestykke, laget sammen med den som sa fra. Ledelsen og styret ser hva medvirkning gir: tid spart, risiko fanget opp og kunder som ikke gikk tapt.',
-      why:'Bedriften kan også vise at de ansatte er informert og hørt ved endringer, slik arbeidsmiljøloven § 4-2 krever.',
-      s:b=>desk(`<div class="row"><b>Dette har innspill gitt i november</b></div>
-        <div class="item"><span class="small">Gjennomført</span><b>${esc(b.gjort)}</b><div class="row small"><span>${esc(b.gevinst[0])}</span><b>= ${esc(b.gevinst[1])}</b></div></div>
-        <div class="item"><span class="small">Risiko fanget opp</span><b>${esc(b.risiko)}</b></div>
-        <div class="item"><span class="small">Kunde</span><b>${esc(b.kunde)}</b></div>
-        <div class="kpis"><div class="kpi"><div class="v">87 %</div><div class="l">svar innen 7 dager</div></div><div class="kpi"><div class="v">14</div><div class="l">endringer fra ansatte</div></div><div class="kpi"><div class="v">+0,9</div><div class="l">«det nytter å si fra» (1–5)</div></div></div>
-        <span class="sample">Eksempeltall. I en pilot lages regnestykkene med bedriftens egne tall.</span>`, 'Styrerapport')}
+    {t:'Kildene', who:()=>['I','Innblikk gjør det tunge'],
+      h:()=>'Innblikk henter fra der arbeidet skjer',
+      p:()=>'Regnskapet, avdelingslederne, tavlen og kalenderen. Ingen kommunikasjonsavdeling trenger å samle innholdet.',
+      why:'Det tunge med intern informasjon er ikke å sende den. Det er å lage den. Det gjør Innblikk.',
+      s:b=>desk(`<div class="row"><b>Klar for notisen</b><span class="tag">Fredag uke 49</span></div>
+        ${[['Regnskapet','Oktober er avsluttet. 5 tallkort klare','Hentet via SAF-T'],['Avdelingslederne','3 av 4 har skrevet','Lenke sendt torsdag'],['Tavlen','12 innlegg denne uka','Fra ansatte'],['Kalenderen','Allmøte 12. desember','Fra Outlook'],['Regnskapsføreren','Kommentar til tallene','Fra byrået']].map(([a,b2,c]) => `<div class="item"><div class="row"><b>${a}</b><span class="tag">${c}</span></div><span>${b2}</span></div>`).join('')}`, 'Redaksjonsrommet')},
+    {t:'Tallene forklart', who:()=>['I','Innblikk gjør det tunge'],
+      h:()=>'Regnskapet blir til tallkort alle forstår',
+      p:()=>'Hvert tall forklares i hverdagsspråk og sjekkes mot regnskapet. Lederen velger hvilke kort som deles.',
+      why:'Aksjonærene får en kvartalsrapport. Med Innblikk får de ansatte sin, kortere og forklart.',
+      s:b=>desk(`<div class="row"><b>Tallkort for oktober</b><span class="tag">✓ Stemmer med regnskapet</span></div>
+        <div class="item hot"><div class="row"><b>Omsetning: ${esc(b.oms)}</b><span class="tag">Deles med alle</span></div><span class="small">${esc(b.omsE)}</span><span>Vi solgte for mer enn i samme periode i fjor.</span></div>
+        <div class="item hot"><div class="row"><b>Det vi satt igjen med: ${esc(b.res)}</b><span class="tag">Deles med alle</span></div><span>${esc(b.resF)}</span></div>
+        <div class="item"><div class="row"><b>Lønn: ${esc(b.lonn)}</b><span class="tag">Bare ledelsen</span></div><span>${esc(b.lonnF)}</span></div>`, 'Tallkort')},
+    {t:'Avdelingene', who:b=>[b.avdA[0], 'Avdelingsleder, '+b.avdA.toLowerCase()],
+      h:()=>'Avdelingslederne skriver med egne ord',
+      p:b=>`Torsdag får de en lenke: «Hva er det viktigste fra ${b.avdA.toLowerCase()} denne uka?» To setninger, uten innlogging.`,
+      why:'Det er dette som deler informasjonen på tvers. I dag går den bare opp til toppen.',
+      s:b=>phone(`<h4>Hva er det viktigste fra ${esc(b.avdA.toLowerCase())} denne uka?</h4><div class="ta">${esc(b.avdTekst)}</div><span class="small" style="color:#58696f">To eller tre setninger holder. Det går rett til ${esc(b.leder.split(',')[0])}.</span><div class="abtn">Send</div>`, 'Bidrag til notisen')},
+    {t:'Lederen velger', who:b=>[b.leder[0], b.leder],
+      h:()=>'Lederen setter sammen notisen på et kvarter',
+      p:()=>'Velger tallkort, skriver sitt eget hvorfor, bestemmer hva som deles og hvor ofte notisen skal komme i denne perioden.',
+      why:'Innblikk skriver ikke for lederen. Stemmen er lederens egen.',
+      s:b=>desk(`<div class="row"><b>Perioden vi er i</b></div>
+        <div class="opts"><span>Rolig: hver 14. dag</span><span>Normal: hver uke</span><span class="on">Travel: to ganger i uka</span></div>
+        <div class="row"><b>Dine ord</b></div><div class="ta" style="min-height:0">${esc(b.hvorfor)}</div>
+        <div class="row small"><span>2 tallkort deles med alle, 1 bare med ledelsen</span><span>3 av 4 avdelinger med</span></div>
+        <div class="abtn">Godkjenn og send fredag kl. 13</div>`, 'Redaksjonsrommet')},
+    {t:'Notisen', who:()=>['A','Alle ansatte'],
+      h:()=>'Alle får notisen der de allerede er',
+      p:()=>'På e-post, SMS eller Teams. Ingen ny app. Den leses på tre minutter, på eget språk eller som lyd.',
+      why:'Ansatte vil ikke ha flere kanaler. De vil ha enkel informasjon og tung informasjon enkelt forklart.',
+      s:b=>phone(`<p style="margin:0">${esc(b.hvorfor)}</p><span class="small" style="color:#58696f">${esc(b.leder)}</span>
+        <h4 style="font-size:13px;color:var(--brand)">SLIK GÅR DET · OKTOBER</h4>
+        <div class="msg"><b>Omsetning: ${esc(b.oms)}</b><br><span class="small">${esc(b.omsE)}</span></div>
+        <div class="msg"><b>Det vi satt igjen med: ${esc(b.res)}</b><br><span class="small">${esc(b.resF)}</span></div>
+        <h4 style="font-size:13px;color:var(--brand)">FRA AVDELINGENE</h4>
+        <div class="msg"><span class="from">${esc(b.avdA)}</span>${esc(b.avdTekst)}</div>
+        <div class="msg"><span class="from">${esc(b.avdB)}</span>${esc(b.avdBTekst)}</div>`, 'Notis, uke 49')},
+    {t:'Effekten', who:()=>['L','Ledelsen'],
+      h:()=>'Lederen ser at den ble lest',
+      p:()=>'Hvor mange som leste, hvilke spørsmål som kom, og hva folk lurer på før allmøtet. Alt arkiveres, så nyansatte kan lese seg opp.',
+      why:'I dag sender ledere nyhetsbrev uten å vite om noen leser dem. Neste måned blir det ikke tid.',
+      s:()=>desk(`<div class="kpis"><div class="kpi"><div class="v">82 %</div><div class="l">leste notisen</div></div><div class="kpi"><div class="v">6</div><div class="l">spørsmål kom inn</div></div><div class="kpi"><div class="v">14 min</div><div class="l">brukte lederen</div></div></div>
+        <div class="item"><span class="small">Spørsmål til neste notis</span><b>«Betyr den nye avtalen overtid i desember?»</b></div>
+        <div class="item"><span class="small">Arkivet</span><b>22 notiser siden januar</b></div>
+        <span class="sample">Eksempeltall.</span>`, 'Oversikt')}
   ];
 
   const SCEN = [
-    {navn:'Noen ute i felt oppdager et problem', idag:b=>[
-      [b.rolle,'Nevner problemet for en kollega i pausen','Muntlig','Dag 1'],
-      [b.rolle,'Tar det opp med nærmeste leder når de møtes','Muntlig','Dag 3'],
-      ['Nærmeste leder','Sender det videre til '+b.leder.split(',')[0]+' i en chat','Teams eller SMS','Dag 4'],
-      [b.leder,'Meldingen drukner blant mange andre. Ingen eier, ingen frist','Teams','Dag 4 og utover','stopp'],
-      ['Kollegaene','Flere irriterer seg over det samme, men ingen sier fra igjen. «Det nytter ikke»','','Uke 2–8','tapt']],
-      idagR:'Ingen svar. Ledelsen vet ikke at det ble sagt, og kostnaden løper.',
+    {navn:'Ansatte skal få vite hvordan det går', idag:b=>[
+      ['Regnskapsføreren','Leverer månedsrapporten til daglig leder','E-post','Dag 10'],
+      [b.leder,'Går gjennom tallene med ledergruppen','Møte','Dag 14'],
+      ['Ledergruppen','Noen tall vises på et lysbilde på neste allmøte','Allmøte','Uke 8'],
+      ['De ute i felt','Var ikke på allmøtet. Hører fra en kollega at «det går dårlig»','Rykter','','tapt'],
+      ['Ansatte','Vet ikke hvordan det går, eller hva de kan bidra med','','','stopp']],
+      idagR:'Tallene blir i ledergruppen. De ansatte gjetter.',
       med:b=>[
-      [b.rolle,'Skanner QR-koden og skriver det med egne ord','Mobil, 30 sekunder','Dag 1'],
-      [b.rolle,'Får kvittering: svar innen fredag','Mobil','Dag 1'],
-      ['Innblikk','Legger saken i mandagslisten til '+b.leder.split(',')[0]+'. Gjelder det HMS, går den også til avvikssystemet','Automatisk','Dag 1'],
-      ['Innblikk','To andre har meldt det samme. Ledelsen får et varsel','Automatisk','Dag 2'],
-      [b.leder,'Svarer på fem minutter: hva som skjer, og når','Lederens fem minutter','Dag 4'],
-      ['Alle','Ser det i fredagsbrevet under «Du sa, vi gjorde»','E-post, Teams eller SMS','Dag 5','ok']],
-      medR:'Svar på fire dager. Alle ser at det nyttet å si fra.'},
-    {navn:'Ledelsen innfører en endring', idag:b=>[
-      ['Ledergruppen','Bestemmer endringen: '+b.hvorfor.split(':')[0].toLowerCase(),'Møte','Uke 1'],
+      ['Innblikk','Henter tallene fra regnskapet og lager tallkort med forklaring','Automatisk','Dag 5'],
+      ['Regnskapsføreren','Legger til en kort kommentar','2 minutter','Dag 6'],
+      [b.leder,'Velger hvilke kort som deles, og skriver hvorfor','10 minutter','Dag 7'],
+      ['Alle','Får notisen på e-post eller SMS og leser den på tre minutter','Notisen','Dag 7','ok']],
+      medR:'Alle vet hvordan det går, samme uke, forklart.'},
+    {navn:'Hva skjer i de andre avdelingene', idag:b=>[
+      ['Avdelingslederne','Rapporterer til daglig leder','Møte og e-post','Hver uke'],
+      [b.leder,'Vet hva alle avdelingene holder på med','',''],
+      [b.avdA,`Vet ikke at ${b.avdB.toLowerCase()} har ${b.nytt}`,'','','tapt'],
+      [b.avdA,'Blir overrasket og må løse det i siste liten','','','stopp']],
+      idagR:'Informasjonen går opp til toppen, men ikke på tvers.',
+      med:b=>[
+      ['Avdelingslederne','Skriver to setninger hver via en lenke','2 minutter','Torsdag'],
+      [b.leder,'Velger hva som skal med','5 minutter','Fredag'],
+      ['Alle',`Ser i notisen at ${b.avdB.toLowerCase()} har ${b.nytt}`,'Notisen','Fredag'],
+      [b.avdA,'Planlegger i god tid','','','ok']],
+      medR:'Alle ser hva de andre holder på med.'},
+    {navn:'En stor hendelse eller endring', idag:b=>[
+      ['Ledergruppen','Bestemmer endringen','Møte','Uke 1'],
       ['Ledergruppen','Sender e-post til avdelingslederne','E-post','Uke 1'],
-      ['Avdelingslederne','Noen tar det opp i morgenmøtet, andre glemmer det','Muntlig','Uke 2','stopp'],
-      ['De ute i felt','Hører det fra kolleger før de hører det fra ledelsen','Rykter','Uke 2','tapt'],
-      ['Tillitsvalgt','Får spørsmål hun ikke kan svare på','Muntlig','Uke 3'],
-      ['Ledelsen','Vet ikke hvem som har forstått hva','','','tapt']],
-      idagR:'Uro og rykter. Endringen møter motstand den ikke trengte.',
+      ['Avdelingslederne','Noen tar det opp, andre glemmer det','Muntlig','Uke 2','stopp'],
+      ['De ute i felt','Hører det fra kolleger før de hører det fra ledelsen','Rykter','Uke 2','tapt']],
+      idagR:'Uro og rykter før beskjeden kommer fram.',
       med:b=>[
-      ['Ledergruppen','Bestemmer endringen. Innblikk lager et utkast til hvorfor-forklaringen i lederens stil','Utkast','Uke 1'],
-      [b.leder,'Retter og godkjenner','5 minutter','Uke 1'],
-      ['Alle','Får forklaringen samme dag, på eget språk, også opplest','Mobil, e-post eller Teams','Uke 1'],
-      ['Alle','Svarer på ett spørsmål: «Forsto du hva som endres for deg?» 30 % svarer uklart','Forstått?','Uke 1'],
-      ['Innblikk','Sender en enklere forklaring og samler spørsmålene til allmøtet. Tillitsvalgt ser dem først','Automatisk','Uke 2'],
-      ['Nyansatte','Finner forklaringen i Hvorfor-arkivet','Arkiv','Senere','ok']],
-      medR:'Alle vet hvorfor, samme dag. Ledelsen vet hvem som ikke har forstått.'},
-    {navn:'En kunde klager', idag:b=>[
-      ['Kunden','Klager til kundeservice','E-post','Uke 1'],
-      ['Kundeservice','Løser akkurat denne saken','Kundesystemet','Uke 1'],
-      ['De ute i felt','Har snakket om årsaken i månedsvis, men det har aldri nådd noen','Muntlig','I lang tid','tapt'],
-      ['Kunden','Klager igjen, og vurderer å bytte leverandør','E-post','Uke 6','stopp']],
-      idagR:'Symptomet fikses. Årsaken blir.',
+      [b.leder,'Setter perioden til travel. Notisen kommer to ganger i uka','Innblikk','Uke 1'],
+      [b.leder,'Skriver hvorfor, med egne ord','10 minutter','Uke 1'],
+      ['Alle','Får det samme dag, på eget språk, også opplest','Notisen','Uke 1'],
+      ['Alle','Spørsmålene samles og besvares i neste notis','Notisen','Uke 1–4','ok']],
+      medR:'Alle vet hvorfor, samme dag, og spørsmålene blir besvart.'},
+    {navn:'Lederen lager intern informasjon', idag:b=>[
+      [b.leder,'Henter tall og oppdateringer fra seks steder','Excel og e-post','2 timer'],
+      [b.leder,'Skriver nyhetsbrev eller lager lysbilder','Word eller PowerPoint','2 timer'],
+      [b.leder,'Sender på e-post til alle','E-post',''],
+      [b.leder,'Vet ikke om noen leste det','','','stopp'],
+      [b.leder,'Neste måned blir det ikke tid','','','tapt']],
+      idagR:'Timer med arbeid, og ingen vet om det nådde fram.',
       med:b=>[
-      ['Kundeservice','Registrerer klagen som et innspill med tema Kunde','Innblikk','Uke 1'],
-      ['Innblikk','Viser at fire ute i felt har meldt samme årsak','Automatisk','Uke 1'],
-      [b.leder,'Gir saken én eier og en frist','Lederens fem minutter','Uke 1'],
-      ['Eieren','Retter årsaken. Kundeservice kan fortelle kunden hva som er gjort','','Uke 2'],
-      ['De som meldte det','Ser at det ble tatt på alvor','Fredagsbrevet','Uke 2','ok']],
-      medR:'Årsaken rettes, og kunden blir.'},
-    {navn:'Medarbeiderundersøkelsen', idag:b=>[
-      ['Alle','Svarer på undersøkelsen','Undersøkelsesverktøy','Mars'],
-      ['Ledergruppen','Får resultatene presentert','Presentasjon','Mai'],
-      ['Ledergruppen','Lager en handlingsplan','Dokument','Juni'],
-      ['De ansatte','Hører ikke mer om den','','Resten av året','stopp'],
-      ['De ansatte','Neste år svarer færre','','Neste mars','tapt']],
-      idagR:'Folk svarer, men ser aldri hva det førte til.',
-      med:b=>[
-      ['Alle','Svarer på undersøkelsen som før','Verktøyet dere bruker','Mars'],
-      ['Ledergruppen','Gjør de tre viktigste tiltakene til saker med eier og frist','Innblikk','Mai'],
-      ['Alle','Ser status hver måned i fredagsbrevet','Fredagsbrevet','Hver måned'],
-      ['Alle','Svarer på en kort puls om tiltakene virker','Puls','Høsten'],
-      ['De ansatte','Neste år svarer flere, fordi de så hva som skjedde','','Neste mars','ok']],
-      medR:'Undersøkelsen blir starten, ikke slutten.'}
+      ['Innblikk','Har tallkortene klare','Automatisk','0 minutter'],
+      ['Avdelingslederne','Har skrevet sitt','Lenke','2 minutter hver'],
+      [b.leder,'Velger, skriver hvorfor og godkjenner','Redaksjonsrommet','15 minutter'],
+      [b.leder,'Ser hvor mange som leste, og hvilke spørsmål som kom','Lesestatistikk','','ok']],
+      medR:'Et kvarter i uka, og du vet at den ble lest.'}
   ];
   let scen = 0;
   function flyt(){
