@@ -40,7 +40,7 @@ HYPOTESER = [
     ("V3 Forstår ansatte tall og resultater?", "H5", "Tall og resultater når ikke de ansatte på en måte de forstår."),
     ("V4 Hva koster det i dag, og hvem kjøper?", "H6", "Ledere bruker mye tid på intern informasjon, og bedriften betaler for verktøy eller rådgivere."),
     ("", "H7", "Én person kan si ja: daglig leder, HR eller kommunikasjonsansvarlig."),
-    ("", "H14", "Behovet er størst i bedrifter uten egen kommunikasjonsansvarlig, der jobben faller på daglig leder."),
+    ("", "H14", "Kommunikasjonsansvarlige bruker mye tid på å samle inn fra avdelingene og få tall fra økonomi forklart. Der ingen har rollen, faller jobben på daglig leder."),
     ("V5 Vil ledere og avdelingsledere bidra og styre rytmen?", "H8", "Ledere vil bestemme hva som deles, og vil dele oftere når mye skjer."),
     ("", "H9", "Avdelingsledere er villige til å skrive noen setninger om sin avdeling jevnlig."),
     ("V6 Gir det samhold og retning?", "H10", "Ansatte som forstår retningen og tallene, trekker mer i samme retning."),
@@ -51,7 +51,11 @@ HYPOTESER = [
 
 # (gruppe, nr, spørsmål, oppfølging, hypoteser, styrker hvis, svekker hvis)
 SPORSMAL = [
-    ("Alle: sorter først", "S1", "Hvem skriver det som går ut til alle ansatte hos dere i dag?", "Er det noens jobb, eller faller det på daglig leder? Hvor mange ansatte er ikke på kontoret til vanlig? Hvilket regnskapsprogram bruker dere, og har dere regnskapsfører?", "H14, H7, H11", "Ingen har det som jobb, og det faller på daglig leder", "Egen kommunikasjonsansvarlig som har det under kontroll"),
+    ("Alle: sorter først", "S1", "Hvem skriver det som går ut til alle ansatte hos dere i dag?", "Er det noens jobb, eller faller det på daglig leder? Hvor mange ansatte er ikke på kontoret til vanlig? Hvilket regnskapsprogram bruker dere, og har dere regnskapsfører?", "H14, H7, H11", "Den som skriver (kommunikasjonsansvarlig eller leder) bruker mye tid på å samle inn", "Det går raskt, og alle leser det"),
+    ("Kommunikasjonsansvarlige", "K1", "Ta meg gjennom hvordan du fikk tak i innholdet til den siste saken eller oppdateringen til alle ansatte.", "Hvem måtte du spørre? Hvor mange purringer? Hvor lang tid gikk med til å samle inn, og hvor lang tid til å skrive?", "H14, H2, H9", "Mye tid går med til å jage innhold fra avdelingene", "Innholdet kommer av seg selv"),
+    ("Kommunikasjonsansvarlige", "K2", "Sist dere skulle fortelle de ansatte om resultater eller tall, hvordan fikk du tallene fra økonomi, og hvordan gjorde du dem forståelige?", "Hvem i økonomi? Hva fikk du ikke dele? Var du sikker på at tallene stemte?", "H5, H14", "Tungvint, tar tid, eller tallene blir utelatt", "Økonomi leverer ferdig forklarte tall"),
+    ("Kommunikasjonsansvarlige", "K3", "Hvordan vet du hva som faktisk blir lest, og av hvem? Hva gjør du med dem som ikke sitter ved en PC?", "Hvilke kanaler og verktøy har du i dag (Teams, intranett, Workvivo e.l.)? Hva mangler?", "H3, H4, H6", "Vet ikke hvem som leser, og de i felt blir ikke nådd", "God oversikt og når alle"),
+    ("Kommunikasjonsansvarlige", "K4", "Hvis du fikk to timer ekstra hver uke, hva ville du brukt dem på?", "Hva står du på i dag som du skulle sluppet?", "H6, H14", "Peker på innsamling, tall eller oppfølging", "Peker på noe Innblikk ikke gjør"),
     ("Ledere", "L1", "Ta meg gjennom den siste informasjonen du sendte til alle ansatte. Hvordan lagde du den, steg for steg?", "Hvor hentet du innholdet? Hvem bidro? Hvor lang tid tok det? Hvilken kanal? Hvordan vet du om folk leste den?", "H6, H3", "Det tok lang tid, innholdet ble samlet fra mange steder, og de vet ikke om noen leste det", "De lager det raskt og vet at folk leser det"),
     ("Ledere", "L2", "Hvordan fikk de ansatte vite hvordan det gikk med bedriften sist måned eller kvartal?", "Hvem fikk se tallene? Hvordan ble de forklart? Hva tror du de forsto?", "H5, H1", "Tallene blir i ledergruppen eller styret, eller vises uten forklaring", "Tallene deles og forklares jevnlig for alle"),
     ("Ledere", "L3", "Ta meg gjennom hvordan du får vite hva avdelingene holder på med. Hva skjer med den informasjonen etterpå?", "Rapporter, møter, Teams? Hvem andre får vite det? Hva vet for eksempel lageret om salg?", "H2, H1", "Alt går til toppen og stopper der", "Avdelingene deler jevnlig med hverandre"),
@@ -124,7 +128,7 @@ def start(wb, antall):
     rader = [
         ("Målet", "Finne ut om smerten er ekte, og hvem som betaler først: lederen (intern avis) eller regnskapsføreren (rådgivning til kundene). 15–20 samtaler på to uker."),
         ("Ring i denne rekkefølgen", "1. Varmt nettverk (egen fane). Mor, far og Luftambulansen. Gir de beste samtalene og introduksjoner videre.\n2. Regnskapsførere. Fiken-sporet: hva skjer når selvbetjente kunder trenger råd?\n3. Ledere 50–250 ansatte. Bedrifter som QuickShip. Prioritet 1 først.\n4. Håndverkere og byråer, når du har 8–10 samtaler bak deg."),
-        ("Kommunikasjonsansvarlig", "Hovedmålgruppen er bedrifter UTEN kommunikasjonsansvarlig, der jobben faller på daglig leder. Spør S1 de første minuttene og fyll inn kolonnen. Ta likevel 3–4 samtaler med bedrifter som har en, for å lære hva de gjør og hva det koster."),
+        ("Kommunikasjonsansvarlig", "Begge typer bedrifter er med. Innblikk erstatter ikke kommunikasjonsansvarlig, men er verktøyet hens: det tar innsamlingen fra avdelingene, tallene fra regnskapet og oppfølgingen av hvem som leser. Har bedriften en, er det hen du vil snakke med (bruk K1–K4). Har den ingen, er det daglig leder (L1–L8). Spør S1 de første minuttene og fyll inn kolonnen."),
         ("Slik intervjuer du", "Semistrukturert, som i en masteroppgave. Spør om SISTE GANG noe skjedde, steg for steg, ikke om hva de tror eller mener. Ikke nevn Innblikk før helt til slutt (se Manus). La dem anslå tid og kostnad selv. Skriv ned sitater ordrett. Spør «hvorfor» og «hva skjedde så» heller enn ja/nei-spørsmål."),
         ("Bevisstyrke", "Sterk: en konkret hendelse med tall (tid, kroner, antall). Middels: en konkret hendelse uten tall. Svak: en mening («det hadde vært fint»)."),
         ("Fanene", "Manus: hva du sier på telefonen.\nSpørsmål: spørsmålene per gruppe, med hva som styrker og svekker hver hypotese.\nHypoteser: kryss av etter hver samtale. Tellingen oppdaterer seg selv.\nIntervjulogg: én rad per samtale.\nVarmt nettverk: folk du kjenner.\nBedriftsfanene: hentet fra Brønnøysund. Telefon slår du opp på 1881 eller Proff."),
@@ -150,6 +154,7 @@ def manus(wb):
         ("2. Sortering (2 min)", "S1: «Hvem skriver det som går ut til alle ansatte hos dere i dag?» Noter: kommunikasjonsansvarlig ja/nei, ansatte ute i felt, regnskapsprogram."),
         ("3. Samtalen (15 min)", "Velg 4–5 spørsmål fra Spørsmål-fanen for gruppen. Start alltid med siste gang noe skjedde. Følg det de sier, ikke listen."),
         ("4. Først nå: forklar Innblikk", "«Det jeg utforsker er en kort notis til alle ansatte hver uke, eller oftere når mye skjer. Tallene hentes fra regnskapet og forklares enkelt, avdelingslederne skriver to–tre setninger, og lederen bestemmer hva som deles. Den kommer på e-post eller SMS. Ingen ny app.»"),
+        ("Til en kommunikasjonsansvarlig", "«… et verktøy for deg: det samler inn fra avdelingene, henter og forklarer tallene fra regnskapet og viser hvem som har lest. Du bestemmer innholdet og tonen.»"),
         ("For regnskapsførere", "«… der regnskapsføreren legger en kort kommentar til tallene, og eieren kan dele den med de ansatte.»"),
         ("Etterpå", "«Hva er det første du tenker?» «Hva måtte vært sant for at dere ville prøvd det?» «Hva ville du sammenlignet det med?» Ikke forsvar ideen. Skriv ned."),
         ("5. Avslutning", "«Er det noe jeg ikke har spurt om?» «Hvem andre burde jeg snakke med?» «Kan jeg snakke med en ansatt eller tillitsvalgt hos dere også?» «Kan jeg komme tilbake når jeg har noe å vise?»"),
@@ -204,7 +209,7 @@ def logg(wb):
     hode(ws, 4, kol, [11, 22, 18, 16, 20, 14, 10, 14, 40, 40, 20, 12, 22, 30, 14, 14, 22, 22])
     nedtrekk(ws, ["Ja", "Nei", "Delvis"], "F5:F300")
     nedtrekk(ws, ["Sterk", "Middels", "Svak"], "L5:L300")
-    nedtrekk(ws, GRUPPER + ["Varmt nettverk", "Ansatt eller tillitsvalgt"], "E5:E300")
+    nedtrekk(ws, GRUPPER + ["Varmt nettverk", "Ansatt eller tillitsvalgt", "Kommunikasjonsansvarlig"], "E5:E300")
     for r in range(5, 40):
         for c in range(1, len(kol) + 1):
             ws.cell(row=r, column=c).alignment = TOPP

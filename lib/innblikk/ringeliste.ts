@@ -20,7 +20,7 @@ export const GRUPPER: Gruppe[] = [
     hvorfor: "Ring først. Har tallene og tilliten hos kundene. Vet hvordan Fiken-kunder og andre selvbetjente kunder klarer seg uten rådgiver", tester: "H12, H13" },
   { id: "ledere", navn: "Ledere 50–250 ansatte", koder: ["49.4", "52.1", "52.2", "43.2", "41.2", "81.1", "81.2", "87", "88.1", "55.1", "56.1"],
     minAnsatte: 50, maksAnsatte: 250, maks: 40, spørFor: "Daglig leder eller HR-leder",
-    hvorfor: "Typen bedrift som QuickShip: mange ute i felt eller på gulvet, flere avdelinger. Ofte uten kommunikasjonsansvarlig", tester: "H1–H11, H14" },
+    hvorfor: "Typen bedrift som QuickShip: mange ute i felt eller på gulvet, flere avdelinger. Med eller uten kommunikasjonsansvarlig", tester: "H1–H11, H14" },
   { id: "handverk", navn: "Håndverkere 15–49 ansatte", koder: ["43.21", "43.22", "43.3", "43.9"],
     minAnsatte: 15, maksAnsatte: 49, maks: 15, spørFor: "Daglig leder",
     hvorfor: "Folk ute på jobb hele dagen, sjelden på kontoret. Tester om behovet finnes under 50 ansatte", tester: "H1, H5, H11" },
