@@ -256,3 +256,48 @@ test("profilhenting avviser interne adresser", () => {
     assert.equal(tillattUrl(u), null, u);
   }
 });
+
+// ---------- Tallkort og notis ----------
+import { lagTallkort, kroner } from "../lib/innblikk/tallkort.ts";
+import { byggNotis, notisSomTekst } from "../lib/innblikk/notis.ts";
+
+test("tallkort oversetter regnskapet og består tallsjekken", () => {
+  const kort = lagTallkort({ naa: NAA, ifjor: IFJOR }, "SAF-T");
+  assert.deepEqual(kort.map((k) => k.id), ["omsetning", "resultat", "lonn", "varer", "andre"]);
+  const oms = kort.find((k) => k.id === "omsetning");
+  assert.equal(oms.tall, "4,2 millioner kroner");
+  assert.equal(oms.endring.retning, "opp");
+  assert.equal(oms.kostnad, false);
+  assert.equal(kort.find((k) => k.id === "lonn").kostnad, true);
+  assert.match(oms.endring.tekst, /Opp 6 % fra i fjor/);
+  const res = kort.find((k) => k.id === "resultat");
+  assert.match(res.forklaring, /Driftsmarginen var 8,1 %/);
+  assert.match(res.forklaring, /hundrelapp/);
+  assert.equal(oms.periode, "oktober 2026");
+  for (const k of kort) assert.equal(k.tallsjekk.ok, true, `${k.id}: ${JSON.stringify(k.tallsjekk.avvik)}`);
+  assert.deepEqual(lagTallkort(null, "x"), []);
+  assert.equal(kroner(341000).replace(/\s/g, " "), "341 000 kroner");
+});
+
+test("notisen deler bare det lederen har valgt, og sjekker tallene mennesker skriver", () => {
+  const kort = lagTallkort({ naa: NAA, ifjor: IFJOR }, "SAF-T");
+  const fakta = byggFakta({ naa: NAA, ifjor: IFJOR });
+  const { notis, varsler } = byggNotis({
+    bedrift: "Fjordlink", tittel: "", rytme: "hektisk", lederNavn: "Kari",
+    lederTekst: "Omsetningen er 4,2 millioner kroner, og vi har ansatt 3 nye. Overskuddet er 900 000 kroner.",
+    kort: [{ kort: kort[0], deling: "alle" }, { kort: kort[1], deling: "ledelsen" }, { kort: kort[2], deling: "ikke" }],
+    bidrag: [{ avdeling: "Lager", navn: "Leif", tekst: "Ny truck på plass." }, { avdeling: "Salg", navn: "", tekst: "" }],
+  }, fakta);
+  assert.equal(notis.tittel, "Nytt fra Fjordlink");
+  assert.deepEqual(notis.kort.map((k) => k.id), ["omsetning"]);
+  assert.equal(notis.bidrag.length, 1);
+  assert.equal(notis.hyppighet, "Flere ganger i uka");
+  assert.ok(varsler.some((v) => v.tekst.includes("900 000 kroner")), "feil tall i lederens tekst flagges");
+  assert.ok(!varsler.some((v) => v.tekst.includes("4,2 millioner")), "riktig tall flagges ikke");
+  assert.ok(varsler.some((v) => v.tekst.includes("Venter på: Salg")));
+  assert.ok(varsler.some((v) => v.tekst.includes("bare med ledelsen")));
+  const tekst = notisSomTekst(notis);
+  assert.match(tekst, /SLIK GÅR DET \(oktober 2026\)/);
+  assert.match(tekst, /Lager \(Leif\): Ny truck på plass\./);
+  assert.ok(!tekst.includes("Lønn"));
+});

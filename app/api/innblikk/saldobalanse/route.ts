@@ -3,7 +3,7 @@ import { lesSaldobalanse, nokkeltallFraSaldoer, type KontoSaldo } from "@/lib/in
 import { erSaft, lesSaft } from "@/lib/innblikk/saft";
 import { perioder, forrigeMaaned } from "@/lib/innblikk/kilder";
 import { finnSignaler, lagStrategitips } from "@/lib/innblikk/strategi";
-import { lagProveutgave } from "@/lib/innblikk/utgave";
+import { lagTallkort } from "@/lib/innblikk/tallkort";
 import type { Enhet, Kontekst, Sammenligning } from "@/lib/innblikk/types";
 
 export const maxDuration = 60;
@@ -43,6 +43,7 @@ export async function POST(req: Request) {
   };
   const signaler = finnSignaler(data, enhet, body.kontekst ?? {});
   const tips = lagStrategitips(signaler, data);
-  const utgave = await lagProveutgave(enhet, data, signaler, tips);
-  return NextResponse.json({ enhet, data, signaler, tips, utgave, kontoer: naaSaldo.length, kilde: naaFil.periode ? "SAF-T-fil" : "Opplastet saldobalanse" });
+  const kilde = naaFil.periode ? "SAF-T-fil fra regnskapssystemet" : "Opplastet saldobalanse";
+  const tallkort = lagTallkort(data, kilde);
+  return NextResponse.json({ enhet, data, signaler, tips, tallkort, kontoer: naaSaldo.length, kilde });
 }

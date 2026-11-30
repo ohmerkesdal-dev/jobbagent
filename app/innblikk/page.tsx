@@ -3,9 +3,10 @@
 import { useEffect, useState } from "react";
 import { buttonOutline, buttonPrimary, formControlRounded2xl } from "@/lib/ui-classes";
 import type { Enhet, KildeStatus, Kunde, Sammenligning, Signal, Strategitips } from "@/lib/innblikk/types";
-import type { Proveutgave } from "@/lib/innblikk/utgave";
+import type { Tallkort } from "@/lib/innblikk/tallkort";
+import { TallkortVisning } from "@/components/innblikk/TallkortVisning";
 
-type Analyse = { enhet: Enhet; data: Sammenligning | null; signaler: Signal[]; tips: Strategitips[]; utgave: Proveutgave; kilde: string };
+type Analyse = { enhet: Enhet; data: Sammenligning | null; signaler: Signal[]; tips: Strategitips[]; tallkort: Tallkort[]; kilde: string };
 type KundeSvar = { maaned: string; demo: boolean; kilder: KildeStatus[]; kunder: Kunde[] };
 
 const SYSTEMNAVN: Record<string, string> = { fiken: "Fiken", tripletex: "Tripletex", poweroffice: "PowerOffice Go", brreg: "Brønnøysund", saldobalanse: "Saldobalanse", demo: "–" };
@@ -69,39 +70,6 @@ function TipsListe({ tips }: { tips: Strategitips[] }) {
   );
 }
 
-function UtgaveVisning({ u }: { u: Proveutgave }) {
-  return (
-    <div className="rounded-3xl border border-zinc-200 bg-white p-5">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-xs font-semibold uppercase tracking-wide text-zinc-500">Prøveutgave til de ansatte</p>
-        <span className={`rounded-full px-2.5 py-1 text-xs font-medium ring-1 ${u.tallsjekk.ok ? ALVOR.info : ALVOR.viktig}`}>
-          {u.tallsjekk.ok ? `✓ Tallsjekk: ${u.tallsjekk.kontrollert} tall stemmer` : `✗ Tallsjekk: ${u.tallsjekk.avvik.length} avvik`}
-        </span>
-      </div>
-      <h3 className="mt-3 text-xl font-bold text-zinc-950">{u.tittel}</h3>
-      <div className="mt-3 space-y-4">
-        {u.seksjoner.map((s, i) => (
-          <div key={i}>
-            <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700">
-              {s.overskrift} <span className="font-normal normal-case text-zinc-400">· {s.grunnlag}</span>
-            </p>
-            <p className="mt-1 text-[15px] leading-relaxed text-zinc-800">{s.tekst}</p>
-          </div>
-        ))}
-      </div>
-      {!u.tallsjekk.ok && (
-        <ul className="mt-4 list-disc pl-5 text-sm text-red-700">
-          {u.tallsjekk.avvik.map((a, i) => (
-            <li key={i}>«{a.raa}» stemmer ikke med kildedataene{a.naermeste ? ` (nærmeste: ${a.naermeste.navn})` : ""}.</li>
-          ))}
-        </ul>
-      )}
-      <p className="mt-4 text-xs text-zinc-400">
-        {u.generertAv === "claude" ? "Skrevet av Claude og kontrollert av tallsjekken." : "Laget med fast mal og kontrollert av tallsjekken."} {u.merknad}
-      </p>
-    </div>
-  );
-}
 
 function AnalyseVisning({ a }: { a: Analyse }) {
   const n = a.data?.naa;
@@ -148,7 +116,7 @@ function AnalyseVisning({ a }: { a: Analyse }) {
           <TipsListe tips={a.tips} />
         </div>
       </div>
-      <UtgaveVisning u={a.utgave} />
+      <TallkortVisning kort={a.tallkort} />
     </div>
   );
 }
@@ -236,7 +204,8 @@ export default function InnblikkPage() {
     <main className="mx-auto max-w-6xl px-5 py-8 sm:px-8">
       <p className="text-xs font-semibold uppercase tracking-wide text-emerald-700">Innblikk for regnskapsførere</p>
       <h1 className="mt-1 text-3xl font-bold tracking-tight text-zinc-950">Alle kundene dine, på tvers av regnskapssystemer</h1>
-      <p className="mt-2 max-w-2xl text-zinc-600">Se signalene i tallene, gi lederen råd om hva de ansatte bør få vite, og lag en prøveutgave som tallsjekkes før den sendes.</p>
+      <p className="mt-2 max-w-2xl text-zinc-600">Se signalene i tallene, gi lederen råd om hva de ansatte bør få vite, og lag tallkort som forklarer regnskapet for de ansatte.</p>
+      <a href="/innblikk/redaksjon" className="mt-3 inline-block text-sm font-semibold text-emerald-700 underline-offset-2 hover:underline">Åpne redaksjonsrommet: sett sammen en notis til de ansatte →</a>
 
       {kunder && (
         <div className="mt-5 flex flex-wrap gap-2">
@@ -329,7 +298,7 @@ export default function InnblikkPage() {
             <label htmlFor="orgnr" className="block text-sm font-medium text-zinc-900">Organisasjonsnummer</label>
             <div className="flex flex-wrap gap-3">
               <input id="orgnr" value={orgnr} onChange={(e) => setOrgnr(e.target.value)} placeholder="9 siffer" className={`${formControlRounded2xl} max-w-xs`} />
-              <button className={buttonPrimary} disabled={laster || orgnr.replace(/\s/g, "").length !== 9}>{laster ? "Henter …" : "Lag prøveutgave"}</button>
+              <button className={buttonPrimary} disabled={laster || orgnr.replace(/\s/g, "").length !== 9}>{laster ? "Henter …" : "Lag tallkort"}</button>
             </div>
             {kontekstFelt}
             <p className="text-xs text-zinc-400">Bruker åpne data fra Brønnøysundregistrene: Enhetsregisteret og siste årsregnskap.</p>
@@ -357,7 +326,7 @@ export default function InnblikkPage() {
             </div>
             {kontekstFelt}
             <div className="flex flex-wrap items-center gap-3">
-              <button className={buttonPrimary} disabled={laster}>{laster ? "Analyserer …" : "Analyser og lag prøveutgave"}</button>
+              <button className={buttonPrimary} disabled={laster}>{laster ? "Analyserer …" : "Analyser og lag tallkort"}</button>
               <button type="button" className={buttonOutline} onClick={() => { setSaldoNaa(EKSEMPEL_SALDO); setSaldoIfjor(EKSEMPEL_IFJOR); }}>Bruk eksempel</button>
             </div>
             <p className="text-xs text-zinc-400">Eksporter saldobalansen som CSV fra Fiken, Tripletex, PowerOffice eller et annet system. Kontoene grupperes etter NS 4102.</p>

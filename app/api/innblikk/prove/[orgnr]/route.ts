@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
 import { gyldigOrgnr, hentArsregnskap, hentEnhet } from "@/lib/innblikk/brreg";
 import { finnSignaler, lagStrategitips } from "@/lib/innblikk/strategi";
-import { lagProveutgave } from "@/lib/innblikk/utgave";
+import { lagTallkort } from "@/lib/innblikk/tallkort";
 import type { Kontekst, Sammenligning } from "@/lib/innblikk/types";
 
 export const maxDuration = 60;
 
-// Prøveutgave av offentlige data: Enhetsregisteret og siste årsregnskap fra Regnskapsregisteret.
+// Tallkort av offentlige data: Enhetsregisteret og siste årsregnskap fra Regnskapsregisteret.
 export async function GET(req: Request, { params }: { params: Promise<{ orgnr: string }> }) {
   const { orgnr: raa } = await params;
   const orgnr = raa.replace(/\s/g, "");
@@ -25,8 +25,9 @@ export async function GET(req: Request, { params }: { params: Promise<{ orgnr: s
     const data: Sammenligning | null = regnskap.naa ? { naa: regnskap.naa, ifjor: regnskap.ifjor } : null;
     const signaler = finnSignaler(data, enhet, kontekst);
     const tips = lagStrategitips(signaler, data);
-    const utgave = await lagProveutgave(enhet, data, signaler, tips);
-    return NextResponse.json({ enhet, data, signaler, tips, utgave, kilde: "Brønnøysundregistrene (årsregnskap)" });
+    const kilde = "Brønnøysundregistrene (årsregnskap)";
+    const tallkort = lagTallkort(data, kilde);
+    return NextResponse.json({ enhet, data, signaler, tips, tallkort, kilde });
   } catch (e) {
     return NextResponse.json(
       { feil: `Fikk ikke kontakt med Brønnøysundregistrene. Sjekk at data.brreg.no er tillatt i nettverket. (${(e as Error).message})` },
