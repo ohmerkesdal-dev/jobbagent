@@ -6,142 +6,149 @@ Metoden: spør om siste gang det skjedde, steg for steg. Kartlegg flyten (hvem, 
 
 ## Det vi må finne ut
 
-**V1. Stopper flyten fra gulvet til ledelsen?**
-- H1: Ansatte som sier fra, får sjelden vite hva som skjedde med det.
-- H4: Ledere vet ikke hvor lang tid det tar før ansatte får svar.
-- H12: Ledere savner en løpende oversikt over hva som skjer ute i felt.
+**V1. Vet ansatte hvordan det går og hva som skjer på tvers?**
+- H1: Ansatte vet lite om hvordan det går med bedriften og hva andre avdelinger holder på med.
+- H2: Avdelingslederne rapporterer oppover, men lite deles på tvers eller nedover.
 
-**V2. Koster det noe som kan måles?**
-- H11: Når det ansatte vet ikke når ledelsen, koster det noe som kan måles: tid, feil, skader, kunder eller folk.
+**V2. Er informasjonen for mye og for spredt?**
+- H3: Informasjonen finnes, men er spredt på for mange kanaler og for mye til at folk leser den.
+- H4: Ansatte vil ikke ha flere kanaler, men færre og enklere.
 
-**V3. Hvor svikter løsningene de har i dag?**
-- H2: Resultater fra medarbeiderundersøkelser fører sjelden til endringer de ansatte hører om.
-- H3: Ansatte ute i felt får viktig informasjon sent, eller via rykter.
+**V3. Forstår ansatte tall og resultater?**
+- H5: Tall og resultater når ikke de ansatte på en måte de forstår.
 
-**V4. Hvem kjøper, og hva utløser kjøpet?**
-- H5: Bedriften betaler allerede for dette i dag.
-- H6: Én person kan si ja uten lang prosess.
+**V4. Hva koster intern informasjon i dag, og hvem kjøper?**
+- H6: Ledere bruker mye tid på intern informasjon, og bedriften betaler for verktøy eller rådgivere.
+- H7: Én person kan si ja: daglig leder, HR eller kommunikasjonsansvarlig.
 
-**V5. Vil ledere svare, og vil ansatte stole på det?**
-- H7: Ledere er villige til å love svar innen en fast frist.
-- H8: Ansatte og tillitsvalgte er positive når det er ledelsen som måles, ikke de ansatte.
+**V5. Vil ledere og avdelingsledere bidra og styre rytmen?**
+- H8: Ledere vil bestemme hva som deles, og vil dele oftere når mye skjer.
+- H9: Avdelingsledere er villige til å skrive noen setninger om sin avdeling jevnlig.
 
-**V6. Hvem har problemet sterkest?**
-- H9: Problemet er størst der mange jobber ute i felt og bedriften er i endring.
+**V6. Gir det samhold og retning?**
+- H10: Ansatte som forstår retningen og tallene, trekker mer i samme retning.
 
-**V7. Vil regnskapsførere selge det videre?**
-- H10: Kunder spør regnskapsføreren om mer enn føringen, og byrået vil tjene på rådgivning.
+**V7. Hvem har behovet sterkest, og vil regnskapsførere være med?**
+- H11: Behovet er størst der folk er spredt og bedriften har flere avdelinger eller er i endring.
+- H12: Regnskapsførere vil bidra med tall og kommentar til kundens ansatte, og ser det som rådgivning de kan ta betalt for.
 
 ## Guide: Ledere
 
-**L1 Flyten nedenfra.** «Ta meg gjennom det siste forslaget eller problemet en ansatt ute i felt meldte. Hva skjedde, steg for steg?»
-- Oppfølging: Hvem fikk vite det først? Hvilket verktøy? Hvor lang tid gikk det mellom hvert steg? Fikk personen svar? Kan du vise meg hvor saken ligger nå?
-- Finner ut: H1, H4, H9
-- Styrker hvis: Steg uten eier eller frist, personen fikk ikke svar, lederen vet ikke hvor lenge det tok
-- Svekker hvis: Tydelig eier, svar innen dager, og lederen kan vise det
+**L1 Sist dere informerte alle.** «Ta meg gjennom den siste informasjonen du sendte til alle ansatte. Hvordan lagde du den, steg for steg?»
+- Oppfølging: Hvor hentet du innholdet? Hvem bidro? Hvor lang tid tok det? Hvilken kanal? Hvordan vet du om folk leste den?
+- Finner ut: H6, H3
+- Styrker hvis: Det tok lang tid, innholdet ble samlet fra mange steder, og de vet ikke om noen leste det
+- Svekker hvis: De lager det raskt og vet at folk leser det
 
-**L2 Det som kom for sent.** «Fortell om sist du fikk vite om et problem fra felt for sent.»
-- Oppfølging: Hvem visste det før deg? Hvorfor nådde det deg ikke? Hva kostet det, omtrent, i tid, penger, skader eller kunder?
-- Finner ut: H11, H12
-- Styrker hvis: En konkret hendelse med en kostnad de anslår selv
-- Svekker hvis: De kommer ikke på noe, eller det kostet lite
+**L2 Tallene.** «Hvordan fikk de ansatte vite hvordan det gikk med bedriften sist måned eller kvartal?»
+- Oppfølging: Hvem fikk se tallene? Hvordan ble de forklart? Hva tror du de forsto?
+- Finner ut: H5, H1
+- Styrker hvis: Tallene blir i ledergruppen eller styret, eller vises uten forklaring
+- Svekker hvis: Tallene deles og forklares jevnlig for alle
 
-**L3 Flyten ovenfra.** «Ta meg gjennom den siste viktige beskjeden eller endringen dere ga de ansatte.»
-- Oppfølging: Hvilke kanaler brukte dere? Hvem ute i felt fikk det sist? Hvordan vet du at de forsto det?
-- Finner ut: H3
-- Styrker hvis: De ute i felt hørte det sist eller via rykter, og ingen sjekket om de forsto
-- Svekker hvis: Alle nås samme dag, og forståelsen sjekkes
+**L3 På tvers.** «Ta meg gjennom hvordan du får vite hva avdelingene holder på med. Hva skjer med den informasjonen etterpå?»
+- Oppfølging: Rapporter, møter, Teams? Hvem andre får vite det? Hva vet for eksempel lageret om salg?
+- Finner ut: H2, H1
+- Styrker hvis: Alt går til toppen og stopper der
+- Svekker hvis: Avdelingene deler jevnlig med hverandre
 
-**L4 Verktøyene.** «Hvilke verktøy og møter bruker dere i dag for å informere og fange opp innspill? Kan du vise meg?»
-- Oppfølging: Teams, intranett, avvikssystem, tavlemøter, undersøkelser? Hva koster de? Hvem ute i felt bruker dem?
-- Finner ut: H5, H3
-- Styrker hvis: De betaler for flere ting, men de ute i felt bruker dem lite
-- Svekker hvis: Ett verktøy som fungerer for alle
+**L4 Kanalene og kostnaden.** «Hvilke kanaler bruker dere for intern informasjon i dag, og hva brukes egentlig? Kan du vise meg?»
+- Oppfølging: Teams, intranett, e-post, oppslag, allmøter? Hva koster de? Hva leser de som ikke sitter på kontoret?
+- Finner ut: H3, H4, H6
+- Styrker hvis: Mange kanaler, lite lesing, og de betaler for dem
+- Svekker hvis: Én kanal som alle leser
 
-**L5 Undersøkelsen.** «Hva skjedde etter forrige medarbeiderundersøkelse, helt konkret?»
-- Oppfølging: Hvilke tiltak? Hvem fikk vite om dem? Hvordan fulgte dere opp?
-- Finner ut: H2
-- Styrker hvis: Tiltakene stoppet i ledergruppen, de ansatte hørte ikke mer
-- Svekker hvis: Tiltak med eier som de ansatte kjenner til
+**L5 Perioden.** «Fortell om sist dere var i en travel periode, med en stor hendelse eller endring. Hvordan kommuniserte dere da, sammenlignet med en rolig periode?»
+- Oppfølging: Hvor ofte? Hvem bestemte hva som skulle deles? Hva holdt dere tilbake, og hvorfor?
+- Finner ut: H8
+- Styrker hvis: De varierer rytmen og vurderer bevisst hva som deles
+- Svekker hvis: Ingen forskjell, eller de deler alt
 
-**L6 Folk som slutter.** «Hvor mange har sluttet det siste året, og hva sa de var grunnen?»
-- Oppfølging: Hva koster én oppsigelse dere? Hvordan er sykefraværet?
-- Finner ut: H11
-- Styrker hvis: Noen sluttet fordi de ikke ble hørt, og de har en kostnad i hodet
-- Svekker hvis: Lav turnover, og grunnene har ingenting med å bli hørt å gjøre
+**L6 Retningen.** «Hvordan merker du om de ansatte trekker i samme retning? Fortell om en gang det ikke skjedde.»
+- Oppfølging: Hva visste de ikke? Hva kostet det? Hvordan jobber dere med verdiene i hverdagen?
+- Finner ut: H10
+- Styrker hvis: Konkrete eksempler på at folk ikke kjente målet eller retningen
+- Svekker hvis: De opplever at alle er samkjørt
 
-**L7 Hvem bestemmer.** «Sist dere tok tak i kultur eller informasjon, hva skjedde rett før? Hvem drev det, og hvem bestemte?»
-- Oppfølging: Var det en hendelse som utløste det? Måtte noen andre godkjenne? Hvor lang tid tok det?
-- Finner ut: H5, H6
-- Styrker hvis: En konkret utløser og én person som bestemte
-- Svekker hvis: Ingen har prøvd noe, eller alt må opp i konsernet
+**L7 Hvem bestemmer.** «Sist dere tok i bruk et nytt verktøy for kommunikasjon eller HR, hvem tok initiativet og hvem bestemte?»
+- Oppfølging: Hvor lang tid tok det? Måtte IT eller eierne godkjenne? Hva kostet det per måned?
+- Finner ut: H7, H6
+- Styrker hvis: Én person bestemte, og de betaler for noe i dag
+- Svekker hvis: Lang prosess, eller ingen budsjett
 
-**L8 Helt til slutt.** «Hva ville skjedd hvis du lovet alle ansatte svar innen en uke?»
-- Oppfølging: Hva ville vært vanskelig? Hva skulle til?
-- Finner ut: H7
-- Styrker hvis: De ser det som mulig og ønskelig
-- Svekker hvis: «Det har vi ikke tid til»
+**L8 Avdelingslederne.** «Hva tror du avdelingslederne ville sagt om å skrive to eller tre setninger om avdelingen sin hver uke eller måned?»
+- Oppfølging: Hva ville gjort det lett? Hva ville stoppet det?
+- Finner ut: H9
+- Styrker hvis: De tror det går, særlig hvis det er enkelt
+- Svekker hvis: «Det kommer aldri til å skje»
 
 ## Guide: Ansatte, tillitsvalgte og verneombud
 
-**A1 Når du sa fra.** «Ta meg gjennom sist du sa fra om noe på jobben. Hva skjedde, steg for steg?»
-- Oppfølging: Hvem sa du det til? Hvordan? Fikk du svar? Når? Hva gjorde du etterpå?
-- Finner ut: H1, H9
-- Styrker hvis: Ingen svar, eller svar etter lang tid
-- Svekker hvis: Raskt svar, og det skjedde noe
+**A1 Sist du fikk vite noe viktig.** «Ta meg gjennom hvordan du fikk vite om det siste viktige som skjedde i bedriften.»
+- Oppfølging: Hvilken kanal? Fra hvem? Når, sammenlignet med andre?
+- Finner ut: H3, H1, H11
+- Styrker hvis: Sent, fra kolleger eller rykter, eller via en kanal de sjelden leser
+- Svekker hvis: Tidlig og direkte fra ledelsen
 
-**A2 Før ledelsen visste.** «Fortell om en gang du visste om et problem før ledelsen gjorde det.»
-- Oppfølging: Sa du fra? Hvorfor, eller hvorfor ikke? Hva kostet det?
-- Finner ut: H11, H1
-- Styrker hvis: Konkret hendelse, og de lot være å si fra fordi det ikke nytter
-- Svekker hvis: De sier alltid fra, og det blir fulgt opp
+**A2 Hvordan det går.** «Hva vet du om hvordan det går med bedriften akkurat nå? Hvor har du det fra?»
+- Oppfølging: Tall? Mål? Hvor sikker er du?
+- Finner ut: H5, H1
+- Styrker hvis: Vet lite, eller har det fra rykter
+- Svekker hvis: Kan gjengi mål og status
 
-**A3 Beskjeder.** «Hvordan fikk du vite om den siste store endringen? Hvem hørte du det fra først?»
-- Finner ut: H3
-- Styrker hvis: Fra kolleger eller rykter før ledelsen
-- Svekker hvis: Fra ledelsen først
+**A3 De andre avdelingene.** «Hva holder en annen avdeling enn din på med for tiden? Hvordan vet du det?»
+- Finner ut: H2, H1
+- Styrker hvis: Vet lite eller ingenting
+- Svekker hvis: Vet godt, fordi det deles jevnlig
 
-**A4 Undersøkelsen.** «Hva skjedde etter forrige medarbeiderundersøkelse?»
-- Finner ut: H2
-- Styrker hvis: Hørte ikke mer om den
-- Svekker hvis: Kjenner til konkrete tiltak
+**A4 Kanalene.** «Hvor mange meldinger og kanaler må du forholde deg til i løpet av en uke? Hva leser du, og hva hopper du over?»
+- Oppfølging: Teams, e-post, intranett, oppslag? Hvorfor hopper du over?
+- Finner ut: H3, H4
+- Styrker hvis: For mye, og de hopper over det meste
+- Svekker hvis: Oversiktlig, og de leser det viktigste
 
-**A5 Å slutte.** «Kjenner du noen som har sluttet fordi det ikke nyttet å si fra?»
-- Oppfølging: Hva skjedde?
-- Finner ut: H11
-- Styrker hvis: Konkrete eksempler
-- Svekker hvis: Ingen
+**A5 Samme retning.** «Når følte du sist at alle i bedriften trakk i samme retning? Og når gjorde de ikke det?»
+- Finner ut: H10
+- Styrker hvis: Konkrete eksempler på at de ikke visste hvorfor eller hvor
+- Svekker hvis: De føler seg alltid som en del av helheten
 
-**A6 Tillit.** «Hva skal til for at du stoler på at det nytter å si fra? Hva ville gjort deg skeptisk?»
-- Oppfølging: Hvem bør se hva du skriver? Betyr det noe å kunne være anonym?
-- Finner ut: H8
-- Styrker hvis: Tillit når ledelsen holdes ansvarlig for å svare
-- Svekker hvis: Frykt for overvåking uansett
+**A6 Det du skulle visst.** «Hva skulle du ønske du visste om bedriften som du ikke vet i dag?»
+- Oppfølging: Hvor ofte vil du vite det? Hvordan vil du helst få det?
+- Finner ut: H1, H4, H5
+- Styrker hvis: Konkrete ønsker, gjerne om tall, retning og andre avdelinger
+- Svekker hvis: Ingenting
 
 ## Guide: Regnskapsførere
 
-**R1 Etter rapporten.** «Ta meg gjennom hva som skjer når du har levert månedsrapporten til en kunde.»
-- Oppfølging: Hvem leser den? Spør de om noe? Får de ansatte noen gang vite om tallene?
-- Finner ut: H10, H3
-- Styrker hvis: Kunden spør, men ingen tar det videre til de ansatte
-- Svekker hvis: Kunden leser den ikke
+**R1 Etter rapporten.** «Ta meg gjennom hva som skjer når du har levert tallene til en kunde. Hvem leser dem?»
+- Oppfølging: Når ser de ansatte tallene? Spør noen om hva de betyr?
+- Finner ut: H12, H5
+- Styrker hvis: Bare eieren eller daglig leder ser dem, og ingen forklarer dem videre
+- Svekker hvis: Kunden deler og forklarer tallene internt selv
 
-**R2 Spørsmålene.** «Fortell om sist en kunde spurte deg om noe utover føringen.»
-- Oppfølging: Hva gjaldt det? Hvor ofte skjer det? Tok dere betalt?
-- Finner ut: H10
-- Styrker hvis: Jevnlige spørsmål de gjerne vil ta betalt for
-- Svekker hvis: Sjelden, og de vil ikke
+**R2 Forklare tallene.** «Fortell om sist du måtte forklare tallene for en kunde. Hva var vanskelig?»
+- Oppfølging: Hvem var med? Hva skjedde etterpå?
+- Finner ut: H5, H12
+- Styrker hvis: Kunden trengte hjelp, og de ansatte fikk aldri vite
+- Svekker hvis: Kunden forsto alt uten hjelp
 
-**R3 Det du ser i tallene.** «Hva ser du i kundenes tall som handler om folk og drift, men som du ikke kan gjøre noe med?»
-- Oppfølging: Et eksempel? Hva sa du til kunden?
-- Finner ut: H10, H11
-- Styrker hvis: Konkrete eksempler som turnover eller sykefravær
-- Svekker hvis: Ingenting
+**R3 Rådgivningen.** «Hvordan har rådgivningen og kundekontakten endret seg siden regnskapssystemene begynte å automatisere mer?»
+- Oppfølging: Hva tjener dere på rådgivning i dag? Hvordan viser dere verdien?
+- Finner ut: H12, H6
+- Styrker hvis: De trenger nye tjenester og sliter med å vise verdien
+- Svekker hvis: Rådgivningen går godt slik den er
 
-**R4 Rådgivning.** «Selger dere rådgivning i dag? Hvordan tar dere betalt?»
-- Finner ut: H5, H10
-- Styrker hvis: De selger og vil selge mer
-- Svekker hvis: De vil bare føre
+**R4 Grensen.** «Hvor går grensen for hva du vil si til kundens ansatte?»
+- Oppfølging: Hva måtte eieren godkjenne? Hva ville gjort det trygt?
+- Finner ut: H12
+- Styrker hvis: De vil bidra hvis eieren godkjenner
+- Svekker hvis: De vil aldri snakke til kundens ansatte
+
+**R5 Prøve.** «Ville dere prøvd å sende tallkort og en kommentar inn i notisen til tre av kundene?»
+- Oppfølging: Hva ville dere tatt betalt? Hva ville stoppet dere?
+- Finner ut: H12
+- Styrker hvis: Ja, og de nevner en pris eller en kunde
+- Svekker hvis: Nei, eller «send meg info»
 
 **Avslutning (alle).** «Er det noe jeg ikke har spurt om som du synes er viktig?» Oppfølging: Hvem andre burde jeg snakke med? Kan jeg snakke med en ansatt eller tillitsvalgt hos dere også?
 
