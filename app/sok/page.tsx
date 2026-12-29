@@ -112,7 +112,7 @@ export default function SokPage() {
             </div>
           )}
 
-          <button type="button" onClick={genererSoknad} disabled={!valgtId || genererer} className="w-full rounded-xl bg-[#1D9E75] py-3.5 text-sm font-semibold text-white transition hover:bg-emerald-600 disabled:opacity-40">
+          <button type="button" data-guide="sok-generer" onClick={genererSoknad} disabled={!valgtId || genererer} className="w-full rounded-xl bg-[#1D9E75] py-3.5 text-sm font-semibold text-white transition hover:bg-emerald-600 disabled:opacity-40">
             {genererer ? "Skriver søknaden din…" : "Generer søknadsbrev →"}
           </button>
 

@@ -393,7 +393,7 @@ export default function FinnPage() {
               {profil ? `Tilpasset for ${profil.navn}` : "Logg inn eller lag profil"}
             </p>
           </div>
-          <button type="button" disabled={loading} onClick={doScan}
+          <button type="button" disabled={loading} onClick={doScan} data-guide="finn-oppdater"
             className="flex shrink-0 items-center gap-2 rounded-lg bg-zinc-950 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-zinc-800 disabled:opacity-50">
             <i className={`ti ti-radar text-base ${loading ? "animate-spin" : ""}`} />
             {loading ? "Oppdaterer…" : "Oppdater"}

@@ -5,6 +5,8 @@ import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { loadPipeline } from "@/lib/pipeline-storage";
 import { getOppfølgingsKø } from "@/lib/pipeline-stats";
+import { GuidePointer, startGuide } from "@/components/GuidePointer";
+import { GUIDE_FERDIG_NOKKEL } from "@/lib/guide";
 
 const NAV_ITEMS = [
   { href: "/finn", label: "Finn", icon: "ti-radar", aliases: ["/scanner"] },
@@ -15,7 +17,21 @@ const NAV_ITEMS = [
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const [pipelineVarsel, setPipelineVarsel] = useState(0);
+  const [guideSett, setGuideSett] = useState(true);
   const pathname = usePathname();
+
+  useEffect(() => {
+    const les = () => {
+      try {
+        setGuideSett(localStorage.getItem(GUIDE_FERDIG_NOKKEL) === "1");
+      } catch {
+        setGuideSett(true);
+      }
+    };
+    les();
+    window.addEventListener("jobbagent-guide-ferdig", les);
+    return () => window.removeEventListener("jobbagent-guide-ferdig", les);
+  }, []);
 
   useEffect(() => {
     function tick() {
@@ -85,6 +101,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <Link
                   key={item.href}
                   href={item.href}
+                  data-guide={`nav-${item.href.slice(1)}`}
+                  aria-label={item.label}
                   className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-[13px] font-medium transition-colors ${
                     active
                       ? "bg-zinc-950 text-white"
@@ -92,7 +110,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   }`}
                 >
                   <i className={`ti ${item.icon} text-[14px]`} />
-                  <span>{item.label}</span>
+                  <span className="hidden sm:inline">{item.label}</span>
                   {isPipeline && pipelineVarsel > 0 && (
                     <span className="relative flex h-1.5 w-1.5">
                       <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-500 opacity-60" />
@@ -102,10 +120,28 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 </Link>
               );
             })}
+            <button
+              type="button"
+              onClick={startGuide}
+              data-guide="guide-knapp"
+              aria-label="Guide meg gjennom Jobbagent"
+              className="relative ml-1.5 flex items-center gap-1.5 rounded-lg px-3 py-2 text-[13px] font-semibold text-white transition hover:brightness-110"
+              style={{ background: "#1D9E75" }}
+            >
+              <i className="ti ti-pointer text-[14px]" />
+              <span className="hidden sm:inline">Guide meg</span>
+              {!guideSett && (
+                <span className="absolute -right-0.5 -top-0.5 flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
+                </span>
+              )}
+            </button>
           </div>
         </nav>
       </header>
       {children}
+      <GuidePointer />
     </>
   );
 }

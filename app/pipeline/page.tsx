@@ -286,7 +286,7 @@ export default function PipelinePage() {
         </div>
 
         {/* URL-import */}
-        <form onSubmit={leggTilFraUrl} className="mt-4 flex gap-2">
+        <form onSubmit={leggTilFraUrl} className="mt-4 flex gap-2" data-guide="pipeline-url">
           <input
             value={urlInput}
             onChange={(e) => setUrlInput(e.target.value)}

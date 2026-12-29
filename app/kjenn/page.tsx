@@ -203,7 +203,7 @@ export default function KjennPage() {
           )}
 
           {/* Steg-indikator */}
-          <div className="flex gap-1">
+          <div className="flex gap-1" data-guide="kjenn-steg">
             {[1,2,3,4].map(s => (
               <button key={s} type="button" onClick={() => setSteg(s as 1|2|3|4)}
                 className={`h-1.5 flex-1 rounded-full transition-colors ${steg >= s ? "bg-[#1D9E75]" : "bg-zinc-200"}`} />
