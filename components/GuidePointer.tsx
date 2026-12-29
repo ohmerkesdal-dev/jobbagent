@@ -4,6 +4,8 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import { usePathname, useRouter } from "next/navigation";
 import {
   GUIDE_FERDIG_NOKKEL,
+  GUIDE_SETT_NOKKEL,
+  skalAutostarte,
   GUIDE_NOKKEL,
   GUIDE_STEG,
   beregnPlassering,
@@ -128,12 +130,30 @@ export function GuidePointer() {
       /* ignorer */
     }
     const start = () => {
+      try {
+        localStorage.setItem(GUIDE_SETT_NOKKEL, "1");
+      } catch {
+        /* ignorer */
+      }
       setFant(false);
       sett({ aktiv: true, steg: 0 });
     };
     window.addEventListener(START_EVENT, start);
     return () => window.removeEventListener(START_EVENT, start);
   }, [sett]);
+
+  // Første besøk: start av seg selv på feeden, etter et kort øyeblikk så siden rekker å vises.
+  useEffect(() => {
+    let harSett = true;
+    try {
+      harSett = localStorage.getItem(GUIDE_SETT_NOKKEL) === "1" || localStorage.getItem(GUIDE_FERDIG_NOKKEL) === "1";
+    } catch {
+      /* uten lagring starter vi ikke automatisk, ellers ville den startet hver gang */
+    }
+    if (!skalAutostarte(pathname, harSett, tilstand.aktiv)) return;
+    const id = window.setTimeout(startGuide, 1200);
+    return () => window.clearTimeout(id);
+  }, [pathname, tilstand.aktiv]);
 
   // Naviger til stegets side, og finn målet når vi er der.
   useEffect(() => {

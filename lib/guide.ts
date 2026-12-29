@@ -60,6 +60,15 @@ export type GuideTilstand = { aktiv: boolean; steg: number };
 
 export const GUIDE_NOKKEL = "jobbagent_guide";
 export const GUIDE_FERDIG_NOKKEL = "jobbagent_guide_ferdig";
+/** Settes første gang guiden starter, så den bare starter av seg selv én gang per bruker. */
+export const GUIDE_SETT_NOKKEL = "jobbagent_guide_sett";
+/** Siden alle nye brukere lander på (fra forsiden og etter onboarding). */
+export const GUIDE_AUTOSTART_STI = "/finn";
+
+/** Guiden starter av seg selv på feeden for brukere som aldri har sett den. */
+export function skalAutostarte(sti: string, harSett: boolean, aktiv: boolean): boolean {
+  return sti === GUIDE_AUTOSTART_STI && !harSett && !aktiv;
+}
 
 export function lesTilstand(raw: string | null): GuideTilstand {
   try {

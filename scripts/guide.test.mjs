@@ -50,3 +50,12 @@ test("lagret tilstand leses trygt", () => {
   assert.deepEqual(lesTilstand('{"aktiv":true,"steg":2}'), { aktiv: true, steg: 2 });
   assert.deepEqual(lesTilstand('{"aktiv":true,"steg":99}'), { aktiv: true, steg: GUIDE_STEG.length - 1 });
 });
+
+test("autostart bare på feeden, bare første gang og ikke midt i en guide", async () => {
+  const { skalAutostarte } = await import("../lib/guide.ts");
+  assert.equal(skalAutostarte("/finn", false, false), true);
+  assert.equal(skalAutostarte("/finn", true, false), false);
+  assert.equal(skalAutostarte("/finn", false, true), false);
+  assert.equal(skalAutostarte("/pipeline", false, false), false);
+  assert.equal(skalAutostarte("/innblikk", false, false), false);
+});
